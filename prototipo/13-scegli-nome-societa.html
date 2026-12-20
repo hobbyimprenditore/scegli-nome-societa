@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scelta nome società</title>
+<meta name="claude:search" content="Procedura guidata in italiano per scegliere il nome di una S.r.l. o di una società. Si rispondono domande sul fondatore, l'idea e le attività, Claude propone nomi, si controlla la disponibilità dei domini .it e .com, si confrontano loghi e alla fine si copia il prompt completo per realizzare brand, sito e pratica di costituzione. Aspetto da quaderno di studio con blu oltremare. Simile a un generatore di nomi aziendali e brand kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Serif+Display&family=Fraunces:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@800&family=Syne:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: colonna unica 880px, binario dei passi in alto, schede bianche su carta fredda */
+  --paper:#f2f5f8; --card:#ffffff; --ink:#101a28; --muted:#566377; --line:#d6dde6;
+  --accent:#2447f5; --accent-ink:#ffffff; --accent-soft:#e8edff;
+  --ok:#0f7d58; --ok-soft:#dff3ea; --warn:#9a6208; --warn-soft:#fbefd5; --bad:#b4372a; --bad-soft:#fbe4e0;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0d1420; --card:#142030; --ink:#e8edf4; --muted:#93a0b2; --line:#263446;
+  --accent:#8aa0ff; --accent-ink:#0d1420; --accent-soft:#1c2a52;
+  --ok:#4cc79b; --ok-soft:#12362b; --warn:#e8b45a; --warn-soft:#3a2d12; --bad:#f08a7c; --bad-soft:#3d1f1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1420; --card:#142030; --ink:#e8edf4; --muted:#93a0b2; --line:#263446;
+  --accent:#8aa0ff; --accent-ink:#0d1420; --accent-soft:#1c2a52;
+  --ok:#4cc79b; --ok-soft:#12362b; --warn:#e8b45a; --warn-soft:#3a2d12; --bad:#f08a7c; --bad-soft:#3d1f1b; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);padding:0 0 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 12px}
+header.top h1{font-size:clamp(28px,5vw,40px);font-weight:800;line-height:1.05}
+header.top p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:12px 0 14px;margin:0;list-style:none;scrollbar-width:thin}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font:500 13px var(--body);color:var(--muted);white-space:nowrap;background:var(--card)}
+.rail button b{font:500 12px var(--mono);color:var(--muted)}
+.rail button[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rail button[aria-current="step"] b{color:var(--paper)}
+.rail button.done b::after{content:" ✓"}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,32px)}
+.panel>h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}
+.panel>.lead{color:var(--muted);margin:6px 0 22px;max-width:62ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.grid .full{grid-column:1/-1}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+label.lbl{display:block;font:600 14px var(--body);margin-bottom:6px}
+.hint{font-weight:400;color:var(--muted)}
+input[type=text],select,textarea{width:100%;font:400 16px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font:500 14px var(--body);background:var(--paper)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;font:600 15px var(--body);background:var(--accent);color:var(--accent-ink);text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:18px 0 0}
+.msg{padding:12px 14px;border-radius:10px;font-size:14px;margin:14px 0}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.bad{background:var(--bad-soft);color:var(--bad)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.ncard{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--paper)}
+.ncard.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.ncard .nm{font:800 26px/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.ncard .srl{font:500 11px var(--mono);color:var(--muted);letter-spacing:.12em}
+.tag{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.ncard p{margin:0;font-size:14px}
+.ncard .risk{color:var(--warn);font-size:13px}
+.dom{display:grid;gap:14px;margin-top:16px}
+.dgroup{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--paper)}
+.dgroup h3{font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.drow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.drow:first-of-type{border-top:0}
+.drow code{font:500 15px var(--mono);flex:1 1 180px;overflow-wrap:anywhere}
+.st{font:600 12px var(--mono);padding:3px 9px;border-radius:6px}
+.st.free{background:var(--ok-soft);color:var(--ok)}
+.st.taken{background:var(--bad-soft);color:var(--bad)}
+.st.unk{background:var(--warn-soft);color:var(--warn)}
+.star{background:var(--accent);color:var(--accent-ink);font:600 12px var(--mono);padding:3px 9px;border-radius:6px}
+.reco{border:2px solid var(--accent);border-radius:12px;padding:16px;background:var(--accent-soft);margin-top:16px}
+.reco b{font-family:var(--display);font-size:20px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.lcard{all:unset;cursor:pointer;display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lcard[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent)}
+.lcard svg{display:block;width:100%;height:auto}
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.pal button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:999px;font:500 13px var(--body)}
+.pal button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.pal i{display:flex;border-radius:50%;overflow:hidden;width:22px;height:22px}
+.pal i span{flex:1}
+.promptbox{width:100%;min-height:340px;font:400 13px/1.55 var(--mono);white-space:pre-wrap}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.summary{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.summary .lg{width:200px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.summary .lg svg{display:block;width:100%;height:auto}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.sr{position:absolute;left:-9999px}
+.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.tw{overflow-x:auto}table.cmp{border-collapse:collapse;min-width:100%;font-size:14px}table.cmp th,table.cmp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;min-width:110px}
+.ncard ul{margin:0;padding-left:18px;font-size:14px}
+.story p{margin:0 0 10px;max-width:68ch}.story .hd{font:700 24px/1.15 var(--display);margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Scegli il nome della tua società</h1>
+    <p>Rispondi a poche domande. Claude propone i nomi, controlla i domini, ti mostra i loghi e alla fine ti consegna il prompt pronto da usare.</p>
+    <ol class="rail" id="rail" aria-label="Passi"></ol>
+    <button type="button" class="btn sm ghost" id="reset">Ricomincia da capo</button>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+"use strict";
+/* ---------- utilità ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const cap=s=>{s=String(s).trim();return s.charAt(0).toUpperCase()+s.slice(1)};
+const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+
+/* ---------- stato ---------- */
+const STEPS=['Fondatore','Idea','Attività','Stile','Nomi','Rosa','Domini','Logo','Prompt','Riepilogo'];
+const S={step:0,f:{tlds:['it','com']},names:[],short:[],chosen:null,dom:{},domState:'idle',domErr:'',busy:'',err:'',pickDom:null,prompts:null,ptab:0,manual:'',finalAlt:[],langs:['Latino','Inglese'],an:{},story:{},focus:null,archive:[],mine:{},mdesc:'',merr:'',mnote:'',thought:''};
+let DICT=null,DICT_OK=false,dictOn=false;
+const v=k=>{const x=S.f[k];return Array.isArray(x)?x.join(', '):(x||'')};
+
+/* ---------- moduli di domande ---------- */
+const OPT={
+  sector:['Tecnologia e software','Immobiliare','Food e beverage','Moda e design','Consulenza e servizi','E-commerce','Sport e motori','Salute e benessere','Edilizia e costruzioni','Media e contenuti','Finanza e assicurazioni','Formazione','Altro'],
+  phase:['Solo un\'idea','Prototipo o MVP','Già attivo come ditta o freelance','Già con clienti'],
+  market:['Italia','Europa','Globale'],
+  revenue:['Vendita di prodotti','Servizi a progetto','Abbonamenti ricorrenti','Commissioni e intermediazione','Licenze','Modello misto'],
+  ambition:['Attività piccola e stabile','Crescita regionale','Scala nazionale','Scala internazionale','Cessione futura (exit)'],
+  partners:['Socio unico','Due soci','Tre o più soci'],
+  hold:['Un solo marchio','Più linee di business (holding)'],
+  nlen:['Corto (4-6 lettere)','Medio (7-10 lettere)','Non importa'],
+  nlang:['Italiano','Inglese','Internazionale e neutro','Misto']
+};
+const FORMS=[
+ {t:'Chi è il fondatore',l:'Il nome deve somigliare a chi lo porta. Più sei preciso, meno nomi generici ricevi.',f:[
+  {id:'fname',k:'text',lb:'Come ti chiami',ph:'Nome e cognome'},
+  {id:'fbg',k:'area',lb:'Percorso ed esperienza',ph:'Cosa hai fatto finora, in quali settori, con quali risultati',full:1},
+  {id:'fskills',k:'text',lb:'Competenze principali',ph:'Es. vendita, progettazione, marketing',full:1},
+  {id:'ftraits',k:'chips',lb:'Come ti descriveresti',o:['Metodico','Creativo','Visionario','Pragmatico','Empatico','Competitivo','Riservato','Carismatico'],full:1},
+  {id:'fvalues',k:'chips',lb:'Valori della società',o:['Fiducia','Qualità','Velocità','Innovazione','Sostenibilità','Tradizione','Trasparenza','Libertà'],full:1},
+  {id:'fperc',k:'chips',lb:'Come vuoi essere percepito',o:['Affidabile','Innovativo','Elegante','Accessibile','Autorevole','Giocoso','Premium','Umano'],full:1}]},
+ {t:'L\'idea',l:'Il nome deve raccontare l\'idea o almeno non contraddirla.',f:[
+  {id:'idea',k:'area',lb:'L\'idea in poche righe',ph:'Cosa vuoi costruire',full:1},
+  {id:'problem',k:'area',lb:'Quale problema risolve',ph:'Il dolore del cliente che vuoi eliminare',full:1},
+  {id:'target',k:'text',lb:'Per chi',ph:'Es. piccoli costruttori, ristoratori, famiglie'},
+  {id:'sector',k:'sel',lb:'Settore',o:OPT.sector},
+  {id:'phase',k:'sel',lb:'A che punto sei',o:OPT.phase},
+  {id:'market',k:'sel',lb:'Mercato principale',o:OPT.market}]},
+ {t:'Cosa farà la società',l:'Serve anche per l\'oggetto sociale: il nome non deve limitarti se cambi attività.',f:[
+  {id:'acts',k:'area',lb:'Attività principali',ph:'Elenca cosa farà concretamente la società',full:1},
+  {id:'revenue',k:'sel',lb:'Come guadagna',o:OPT.revenue},
+  {id:'ambition',k:'sel',lb:'Ambizione a 3 anni',o:OPT.ambition},
+  {id:'partners',k:'sel',lb:'Soci',o:OPT.partners},
+  {id:'hold',k:'sel',lb:'Un marchio o più linee',o:OPT.hold},
+  {id:'city',k:'text',lb:'Città o regione della sede',ph:'Es. Verona'}]},
+ {t:'Stile del nome',l:'Scegli la direzione. Puoi cambiarla e rigenerare i nomi quando vuoi.',f:[
+  {id:'nstyle',k:'chips',lb:'Tipo di nome',o:['Inventato','Descrittivo','Evocativo (metafora)','Cognome del fondatore','Acronimo','Latino o classico','Parola straniera'],full:1},
+  {id:'nlen',k:'sel',lb:'Lunghezza',o:OPT.nlen},
+  {id:'nlang',k:'sel',lb:'Lingua',o:OPT.nlang},
+  {id:'ninc',k:'text',lb:'Parole o suoni da includere',ph:'Facoltativo'},
+  {id:'navoid',k:'text',lb:'Da evitare',ph:'Parole, nomi di concorrenti, suoni'},
+  {id:'tlds',k:'chips',lb:'Estensioni dominio da controllare',o:['it','com','eu','io','co','net'],full:1,pre:'.'}]}
+];
+
+function fieldHTML(x){
+  const val=S.f[x.id];
+  let h='';
+  if(x.k==='text')h=`<input type="text" id="f-${x.id}" data-k="${x.id}" value="${esc(val||'')}" placeholder="${esc(x.ph||'')}">`;
+  else if(x.k==='area')h=`<textarea id="f-${x.id}" data-k="${x.id}" placeholder="${esc(x.ph||'')}">${esc(val||'')}</textarea>`;
+  else if(x.k==='sel')h=`<select id="f-${x.id}" data-k="${x.id}"><option value="">Scegli…</option>${x.o.map(o=>`<option${val===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  else h=`<div class="chips" role="group" aria-label="${esc(x.lb)}">${x.o.map(o=>`<button type="button" class="chip" data-chip="${x.id}" data-v="${esc(o)}" aria-pressed="${(val||[]).includes(o)}">${esc((x.pre||'')+o)}</button>`).join('')}</div>`;
+  return `<div class="${x.full?'full':''}"><label class="lbl" for="f-${x.id}">${esc(x.lb)}</label>${h}</div>`;
+}
+
+/* ---------- loghi ---------- */
+const FONTS=[{f:'Bricolage Grotesque',w:700,k:.58},{f:'Fraunces',w:600,k:.56},{f:'IBM Plex Sans',w:600,k:.58},{f:'Syne',w:700,k:.64},{f:'DM Serif Display',w:400,k:.54},{f:'Manrope',w:800,k:.6}];
+const SHAPES=['anello con punto centrale','esagono con nucleo','due cerchi sovrapposti','doppio chevron ascendente','tre barre crescenti','rombo a quattro facce','doppia onda','foglia con nervatura','scudo con asse centrale','scintilla a quattro punte','arco o porta','orbita attorno a un nucleo'];
+const LAYOUTS={h:'simbolo a sinistra del nome',r:'simbolo a destra del nome',s:'simbolo sopra il nome',b:'simbolo sotto il nome',i:'simbolo dentro la scritta (tra le lettere o al posto di una lettera)',o:'solo simbolo'};
+const PALS=[{n:'Oltremare',c:['#2447f5','#101a28','#e9edff']},{n:'Bosco',c:['#0f6b4f','#10261d','#e3f2ec']},{n:'Corallo',c:['#e4572e','#2a1a14','#fde8e0']},{n:'Inchiostro',c:['#111111','#111111','#efefef']},{n:'Oro e blu',c:['#c8932b','#14213d','#f6ecd2']},{n:'Viola',c:['#6c3cf0','#1d1340','#ece6ff']}];
+function shape(i,a,b,l){const S2=[
+ `<circle cx="32" cy="32" r="24" fill="none" stroke="${a}" stroke-width="8"/><circle cx="32" cy="32" r="8" fill="${b}"/>`,
+ `<polygon points="32,5 57,19 57,45 32,59 7,45 7,19" fill="${a}"/><polygon points="32,20 44,27 44,41 32,48 20,41 20,27" fill="${l}"/>`,
+ `<circle cx="24" cy="32" r="19" fill="${a}"/><circle cx="40" cy="32" r="19" fill="${b}" fill-opacity=".85"/>`,
+ `<path d="M7 38 L32 14 L57 38" stroke="${a}" stroke-width="9" fill="none"/><path d="M7 56 L32 32 L57 56" stroke="${b}" stroke-width="9" fill="none"/>`,
+ `<rect x="7" y="38" width="13" height="20" fill="${a}"/><rect x="25" y="24" width="13" height="34" fill="${a}"/><rect x="43" y="6" width="13" height="52" fill="${b}"/>`,
+ `<path d="M32 5 L59 32 L32 32Z" fill="${a}"/><path d="M32 5 L5 32 L32 32Z" fill="${b}"/><path d="M32 59 L59 32 L32 32Z" fill="${b}"/><path d="M32 59 L5 32 L32 32Z" fill="${a}"/>`,
+ `<path d="M6 24 Q19 6 32 24 T58 24" stroke="${a}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M6 46 Q19 28 32 46 T58 46" stroke="${b}" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+ `<path d="M8 56 C8 22 28 7 57 7 C57 38 42 58 8 56Z" fill="${a}"/><path d="M10 54 L40 24" stroke="${l}" stroke-width="4" stroke-linecap="round"/>`,
+ `<path d="M32 5 L57 14 V32 C57 46 47 56 32 60 C17 56 7 46 7 32 V14Z" fill="${a}"/><path d="M32 17 V50" stroke="${l}" stroke-width="6"/>`,
+ `<path d="M32 3 C34 22 42 30 61 32 C42 34 34 42 32 61 C30 42 22 34 3 32 C22 30 30 22 32 3Z" fill="${a}"/>`,
+ `<path d="M9 59 V31 A23 23 0 0 1 55 31 V59Z" fill="${a}"/><path d="M23 59 V35 A9 9 0 0 1 41 35 V59Z" fill="${l}"/>`,
+ `<circle cx="32" cy="32" r="11" fill="${a}"/><ellipse cx="32" cy="32" rx="27" ry="11" fill="none" stroke="${b}" stroke-width="4" transform="rotate(-30 32 32)"/>`];
+ return S2[i%12]}
+function logoSVG(name,m){
+  const pal=m.pal||palFor()[0].c,[a,b,l]=pal,dark=!!m.dark,bg=m.bgc||(dark?b:l),ink=dark?l:b,sc=m.sc||a;
+  const fo=FONTS[m.font]||FONTS[0],fs=34,full=dname(name,m),nm=esc(full);
+  const lay=m.kind==='img'&&m.noname?'n':('hrsbio'.includes(m.layout)?m.layout:'h');
+  const sz=m.size||1,imS=Math.round(80*sz),dx=m.dx||0,dy=m.dy||0,tw=textW(full,fo,fs);
+  const ff=`font-family="${fo.f}, sans-serif" font-weight="${fo.w}"`;
+  const flt=m.kind==='img'&&m.mono==='k'?' style="filter:brightness(0)"':m.kind==='img'&&m.mono==='w'?' style="filter:brightness(0) invert(1)"':'';
+  const sy=m.kind==='img'?'':shape(m.shape||0,sc,ink,bg);
+  const sym=(x,y,s)=>{const X=x+dx,Y=y+dy;return m.kind==='img'
+    ?`<image href="${esc(m.img)}" x="${X}" y="${Y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet"${m.rot?` transform="rotate(${m.rot} ${X+s/2} ${Y+s/2})"`:''}${flt}/>`
+    :`<g transform="translate(${X},${Y}) scale(${s/64})">${m.rot?`<g transform="rotate(${m.rot} 32 32)">${sy}</g>`:sy}</g>`};
+  const spans=(str,off)=>[...str].map((c,i)=>`<tspan fill="${(m.lcol&&m.lcol[off+i])||ink}">${esc(c)}</tspan>`).join('');
+  const txt=(x,y,str,off,mid)=>`<text x="${x}" y="${y}"${mid?' text-anchor="middle"':''} ${ff} font-size="${fs}" fill="${ink}">${spans(str,off)}</text>`;
+  const srl=(x,y,mid)=>`<text x="${x}" y="${y}"${mid?' text-anchor="middle"':''} font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="3" fill="${sc}">S.R.L.</text>`;
+  let W,H,body;
+  if(lay==='n'){const s=Math.round(160*sz);W=s+32;H=s+32;body=sym(16,16,s)}
+  else if(lay==='o'){const s=Math.round(96*sz);W=s+32;H=s+32;body=sym(16,16,s)}
+  else if(lay==='r'){W=20+tw+16+imS+16;H=Math.max(112,imS+32);body=txt(20,H/2+6,full,0)+srl(21,H/2+26)+sym(20+tw+16,(H-imS)/2,imS)}
+  else if(lay==='b'){W=Math.max(imS,tw)+56;H=fs+42+imS+20;body=txt(W/2,fs+12,full,0,true)+srl(W/2,fs+30,true)+sym(W/2-imS/2,fs+42,imS)}
+  else if(lay==='i'){const at=Math.max(0,Math.min(full.length,+m.at||0)),rep=!!m.rep&&at<full.length,L=full.slice(0,at),R=full.slice(rep?at+1:at),s=Math.round(fs*1.25*sz),g=6,wl=L?textW(L,fo,fs):0,wr=R?textW(R,fo,fs):0,x0=20,xi=x0+wl+(L?g:0),xr=xi+s+(R?g:0);W=xr+wr+20;H=Math.max(96,s+40);const by=H/2+12;body=(L?txt(x0,by,L,0):'')+sym(xi,by-s*.82,s)+(R?txt(xr,by,R,rep?at+1:at):'')+srl(x0+1,by+22)}
+  else if(lay==='s'){W=Math.max(imS,tw)+56;H=16+imS+12+fs+26;body=sym(W/2-imS/2,16,imS)+txt(W/2,16+imS+12+fs-4,full,0,true)+srl(W/2,H-10,true)}
+  else{W=16+imS+16+tw+20;H=Math.max(112,imS+32);body=sym(16,(H-imS)/2,imS)+txt(16+imS+16,H/2+6,full,0)+srl(16+imS+17,H/2+26)}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Logo ${nm}"><rect width="${W}" height="${H}" fill="${bg}"/>${body}</svg>`;
+}
+function palFor(){const n=S.names.find(x=>x.name===S.chosen);const arr=PALS.map(p=>p);
+  if(n&&Array.isArray(n.palette)&&n.palette.length>=2&&n.palette.every(c=>/^#[0-9a-f]{6}$/i.test(c))){arr.unshift({n:'Suggerita da Claude',c:[n.palette[0],n.palette[1],'#f2f4f7']})}
+  return arr}
+
+/* ---------- domini ---------- */
+function candidates(name){const s=slug(name);const t=[...new Set([...(S.f.tlds||[]),'it','com'])];return [...t.map(x=>`${s}.${x}`),...((S.xdom||{})[name]||[])]}
+const TLDW={Italia:{it:10,com:8,eu:6,io:5,co:4,net:3},Europa:{eu:9,com:10,it:7,io:5,co:4,net:3},Globale:{com:10,io:7,co:6,it:5,eu:5,net:3}};
+function dscore(d){const t=d.split('.').pop();const w=(TLDW[S.f.market]||TLDW.Italia)[t]||2;const a=S.dom[d];return w+(a&&a.free===true?20:a&&a.free===null?8:0)}
+function reco(){let best=null;
+  for(const n of S.short){for(const d of candidates(n)){const a=S.dom[d];if(!a||a.free!==true)continue;
+    const sc=dscore(d)+(slug(n).length<=10?3:slug(n).length<=14?1:0);if(!best||sc>best.sc)best={name:n,domain:d,sc}}}
+  return best}
+function parseAvail(res){const out={};
+  const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){const d=o.domain||o.name;
+    if(typeof d==='string'&&typeof o.available==='boolean')out[d.toLowerCase()]=o.available;
+    else for(const [k,x] of Object.entries(o)){if(typeof x==='boolean'&&k.includes('.'))out[k.toLowerCase()]=x;else walk(x)}}};
+  const feed=x=>{if(typeof x==='string'){try{walk(JSON.parse(x))}catch(e){}}else walk(x)};
+  feed(res.payload);(res.content||[]).forEach(b=>{if(b&&b.type==='text')feed(b.text)});return out}
+function parsePrice(res){const out={};
+  const walk=o=>{if(Array.isArray(o))o.forEach(walk);else if(o&&typeof o==='object'){const d=o.domain||o.name;
+    if(typeof d==='string'){for(const k of ['purchasePrice','price','registrationPrice','renewalPrice']){const x=o[k];if(x!=null&&!isNaN(Number(x))){out[d.toLowerCase()]=Number(x);break}}}
+    for(const x of Object.values(o))if(x&&typeof x==='object')walk(x)}};
+  const feed=x=>{if(typeof x==='string'){try{walk(JSON.parse(x))}catch(e){}}else walk(x)};
+  feed(res.payload);(res.content||[]).forEach(b=>{if(b&&b.type==='text')feed(b.text)});return out}
+async function checkDomains(only){
+  const list=[...new Set((only?[only]:S.short).flatMap(candidates))];
+  S.domState='busy';S.domErr='';render();
+  let mcp=null;try{mcp=await claude.use('mcp')}catch(e){}
+  if(!mcp){S.domState='nomcp';render();return}
+  try{
+    const av={};for(let i=0;i<list.length;i+=50){Object.assign(av,parseAvail(await mcp.callTool('Vercel','get_bulk_availability',{requestBody:{domains:list.slice(i,i+50)}},{cache:false})))}
+    let n=0;
+    list.forEach(d=>{const free=d in av?av[d]:null;if(free!==null)n++;S.dom[d]={free,price:null}});
+    if(!n){S.domState='noparse';render();return}
+    try{const pr=parsePrice(await mcp.callTool('Vercel','get_bulk_price',{requestBody:{domains:list.filter(d=>S.dom[d].free).slice(0,50)}}));
+      Object.keys(pr).forEach(d=>{if(S.dom[d])S.dom[d].price=pr[d]})}catch(e){}
+    S.domState='done';
+  }catch(e){
+    const c=e&&e.code;
+    S.domErr=c==='needs_reauth'||c==='server_not_connected'?'Il connettore Vercel non è collegato. Collegalo da Impostazioni › Connettori e riprova.':c==='approval_required'||c==='not_in_manifest'||c==='blocked_by_policy'?'Il controllo domini non è stato autorizzato. Riprova e consenti l\'accesso al connettore Vercel.':'Controllo non riuscito'+(e&&e.message?': '+e.message:'.');
+    S.domState='err';
+  }
+  render();
+}
+
+/* ---------- Claude: nomi e prompt ---------- */
+function ctx(){const L=(l,k)=>v(k)?`- ${l}: ${v(k)}`:'';
+  return [L('Fondatore','fname'),L('Percorso','fbg'),L('Competenze','fskills'),L('Tratti','ftraits'),L('Valori','fvalues'),L('Percezione voluta','fperc'),
+   L('Idea','idea'),L('Problema risolto','problem'),L('Clienti','target'),L('Settore','sector'),L('Fase','phase'),L('Mercato','market'),
+   L('Attività della società','acts'),L('Ricavi','revenue'),L('Ambizione','ambition'),L('Soci','partners'),L('Struttura','hold'),L('Sede','city'),
+   L('Tipo di nome preferito','nstyle'),L('Lunghezza','nlen'),L('Lingua','nlang'),L('Da includere','ninc'),L('Da evitare','navoid')].filter(Boolean).join('\n')}
+async function genNames(){
+  S.busy='names';S.err='';render();
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.busy='';S.err='La generazione con Claude non è disponibile in questa vista. Aggiungi i tuoi nomi qui sotto.';render();return}
+  const p=`Sei un esperto di naming per società italiane. Proponi 12 nomi per una S.r.l. in base a questo profilo.\n\n${ctx()}\n\nRegole:\n- Il nome è scritto senza "S.r.l." (la forma giuridica si aggiunge dopo).\n- Pronunciabile e scrivibile senza errori da un italiano, niente accenti, niente trattini, preferibilmente sotto 12 lettere.\n- Rispetta lo stile, la lunghezza e la lingua chiesti; mescola gli stili solo se non è indicato nulla.\n- Evita marchi noti e i nomi da evitare; segnala nel campo "risk" ogni rischio reale (omonimia probabile, significato negativo in altre lingue, nome troppo descrittivo). Se citi classi di Nizza, scrivi accanto a ogni numero cosa indica.\n- Il nome deve reggere se l'attività cambia entro 3 anni.\n- "why" lega il nome al fondatore e all'idea, in una frase.\n\nRispondi solo con JSON: {"names":[{"name":"","style":"","why":"","slogan":"","say":"come si pronuncia","risk":"","palette":["#hex primario","#hex scuro"],"symbol":0-11}]}\nIl campo symbol indica il simbolo grafico più adatto: 0 anello, 1 esagono, 2 cerchi sovrapposti, 3 chevron, 4 barre crescenti, 5 rombo, 6 onde, 7 foglia, 8 scudo, 9 scintilla, 10 arco, 11 orbita.`;
+  try{
+    const r=await sample.json(p,{cache:false});
+    const arr=(r&&r.names)||[];
+    const gen=arr.filter(x=>x&&typeof x.name==='string'&&slug(x.name).length>=3).map(x=>({name:cap(x.name.trim()),style:String(x.style||''),why:String(x.why||''),slogan:String(x.slogan||''),say:String(x.say||''),risk:String(x.risk||''),palette:Array.isArray(x.palette)?x.palette.map(String):[],symbol:Number.isInteger(x.symbol)?x.symbol:null}));
+    archiveUnselected();
+    const have=new Set([...S.names,...S.archive].map(x=>slug(x.name)));
+    const add=gen.filter(x=>!have.has(slug(x.name)));
+    S.names=S.names.concat(add);
+    if(!add.length)S.err='Claude non ha restituito nomi nuovi utilizzabili. Riprova.';
+  }catch(e){S.err=e&&e.code==='not_granted'?'Per generare i nomi serve il permesso di chiedere a Claude. Riprova e consenti.':e&&e.code==='rate_limited'?'Troppe richieste ravvicinate. Attendi qualche secondo e riprova.':'Generazione non riuscita'+(e&&e.message?': '+e.message:'.')}
+  S.busy='';render();
+}
+async function variants(mode){
+  const src=S.manual.trim();
+  if(!src){S.err='Scrivi prima una o più parole o nomi da cui partire.';return render()}
+  if(mode==='trans'&&!(S.langs||[]).length){S.err='Scegli almeno una lingua.';return render()}
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy=mode;S.err='';render();
+  const task=mode==='acro'
+    ?`Crea 8 acronimi a partire da queste parole o frase: "${src}". Ogni acronimo ha 3-6 lettere e si legge come una parola pronunciabile da un italiano. In "why" spiega cosa significa ogni lettera. In "style" scrivi "Acronimo".`
+    :`Per ogni parola o nome in "${src}" proponi varianti tradotte o adattate in queste lingue: ${S.langs.join(', ')}. Tieni solo le migliori, massimo 12 in tutto. Devono essere leggibili da un italiano e senza accenti. In "why" scrivi la parola originale, la lingua e il significato. In "style" scrivi "Lingua: " seguito dalla lingua. In "risk" segnala significati negativi o suoni problematici in italiano.`;
+  const p=`Sei un esperto di naming per società italiane. ${task}\n\nProfilo della società, se disponibile:\n${ctx()||'- non ancora compilato'}\n\nRegole: nomi senza "S.r.l.", niente trattini, evita marchi noti.\nRispondi solo con JSON: {"names":[{"name":"","style":"","why":"","slogan":"","say":"","risk":""}]}`;
+  try{
+    const r=await sample.json(p,{cache:false});
+    const add=((r&&r.names)||[]).filter(x=>x&&typeof x.name==='string'&&slug(x.name).length>=2).map(x=>({name:cap(x.name.trim()),style:String(x.style||(mode==='acro'?'Acronimo':'Lingua')),why:String(x.why||''),slogan:String(x.slogan||''),say:String(x.say||''),risk:String(x.risk||''),palette:[],symbol:null}));
+    const fresh=add.filter(x=>!S.names.some(y=>y.name===x.name));
+    if(!fresh.length)S.err='Nessuna variante nuova. Prova con altre parole o altre lingue.';
+    S.names=S.names.concat(fresh);
+  }catch(e){S.err=e&&e.code==='not_granted'?'Serve il permesso di chiedere a Claude. Riprova e consenti.':e&&e.code==='rate_limited'?'Troppe richieste ravvicinate. Attendi qualche secondo.':'Generazione non riuscita'+(e&&e.message?': '+e.message:'.')}
+  S.busy='';render();
+}
+function archiveUnselected(){const keep=[],out=[];S.names.forEach(n=>(S.short.includes(n.name)||n.name===S.chosen?keep:out).push(n));out.forEach(n=>{if(!S.archive.some(a=>a.name===n.name))S.archive.push(n)});S.names=keep}
+function adopt(o){const n=cap(o.name.trim());let x=S.names.find(y=>y.name===n);
+  if(!x){x={name:n,style:'',why:'',slogan:'',say:'',risk:'',palette:[],symbol:null};S.names.push(x)}
+  Object.assign(x,o,{name:n});
+  if(!S.short.includes(n))S.short.push(n);
+  S.chosen=n;S.pickDom=null;S.prompts=null}
+async function genFinalName(){
+  S.busy='final';S.err='';render();
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.busy='';S.err='La generazione con Claude non è disponibile in questa vista.';render();return}
+  const taken=Object.entries(S.dom).filter(([d,a])=>a&&a.free===false).map(([d])=>d);
+  const p=`Sei un esperto di naming per società italiane. Scegli il singolo nome migliore per questa S.r.l. usando TUTTE le informazioni qui sotto. Non sei obbligato a usare i nomi già proposti: puoi sceglierne uno, fonderne due o inventarne uno nuovo se serve.\n\n${ctx()||'- (poche informazioni: scegli un nome versatile e dillo nel campo why)'}\n\nNomi già proposti: ${S.names.map(n=>n.name).join(', ')||'nessuno'}\nFinalisti: ${S.short.join(', ')||'nessuno'}\nNome attuale, da non ripetere: ${S.chosen||'nessuno'}\nDomini già risultati occupati: ${taken.join(', ')||'nessuno'}\nEstensioni dominio desiderate: ${(S.f.tlds||[]).map(t=>'.'+t).join(', ')}\n\nRegole: senza "S.r.l.", pronunciabile e scrivibile senza errori da un italiano, niente accenti né trattini, preferibilmente sotto 12 lettere, regge se l'attività cambia entro 3 anni, evita marchi noti. In "why" lega il nome al fondatore, all'idea e alle attività. In "risk" segnala i rischi reali.\n\nRispondi solo con JSON: {"name":"","style":"","why":"","slogan":"","say":"","risk":"","palette":["#hex primario","#hex scuro"],"symbol":0-11,"alternatives":["","",""]}\nsymbol: 0 anello, 1 esagono, 2 cerchi sovrapposti, 3 chevron, 4 barre, 5 rombo, 6 onde, 7 foglia, 8 scudo, 9 scintilla, 10 arco, 11 orbita.`;
+  let n=null;
+  try{
+    const r=await sample.json(p,{cache:false,modelTier:'complex'});
+    if(!r||typeof r.name!=='string'||slug(r.name).length<3)throw new Error('Risposta senza nome utilizzabile.');
+    adopt({name:r.name,style:String(r.style||''),why:String(r.why||''),slogan:String(r.slogan||''),say:String(r.say||''),risk:String(r.risk||''),palette:Array.isArray(r.palette)?r.palette.map(String):[],symbol:Number.isInteger(r.symbol)?r.symbol:null});
+    S.finalAlt=(Array.isArray(r.alternatives)?r.alternatives:[]).filter(x=>typeof x==='string'&&slug(x).length>=3).slice(0,3).map(cap);
+    n=S.chosen;
+  }catch(e){S.err=e&&e.code==='not_granted'?'Per generare il nome serve il permesso di chiedere a Claude. Riprova e consenti.':e&&e.code==='rate_limited'?'Troppe richieste ravvicinate. Attendi qualche secondo e riprova.':'Generazione non riuscita'+(e&&e.message?': '+e.message:'.')}
+  S.busy='';render();
+  if(n){await checkDomains(n);
+    const free=candidates(n).filter(d=>S.dom[d]&&S.dom[d].free===true).sort((a,b)=>dscore(b)-dscore(a));
+    if(free.length)S.pickDom=free[0];S.prompts=null;render()}
+}
+function buildPrompts(){
+  const name=S.chosen||'[NOME DA DEFINIRE]';
+  const noName=S.chosen?'':'\n\nNOME DA DEFINIRE\nIl nome non è ancora stato scelto. Prima di ogni altra consegna: proponi 5 nomi coerenti con questo contesto (con motivazione, rischi e dominio .it e .com da verificare), scegli il migliore, motiva la scelta in due righe e usalo in tutto il resto del lavoro.';
+  const st0=S.story&&S.story[S.chosen];const storyBlock=st0?'\n\nSTORYTELLING DI PARTENZA (approvato dal fondatore, da rispettare)\n'+st0.headline+'\n'+st0.story+'\nPromessa: '+st0.promise+'\nSlogan candidati: '+st0.taglines.join(' | '):'';
+  const dom=S.pickDom||(reco()&&reco().domain)||'[DOMINIO]';
+  const mine=S.mine[S.chosen]||null;const pal={c:(mine&&mine.pal)||palFor()[0].c};
+  const nobj=S.names.find(x=>x.name===S.chosen)||{};
+  const font=mine?(FONTS[mine.font]||FONTS[0]).f:'Bricolage Grotesque';
+  const cols=mine?[mine.bgc?'sfondo '+mine.bgc:'',mine.sc?'simbolo '+mine.sc:'',(mine.lcol||[]).some(Boolean)?'lettere '+[...dname(S.chosen,mine)].map((c,k)=>c+' '+((mine.lcol||[])[k]||'automatico')).join(', '):''].filter(Boolean).join('; '):'';
+  const logoDesc=mine?(mine.kind==='img'?`logo già esistente fornito dal fondatore (da allegare alla richiesta): rispettalo e non ridisegnarlo; ${mine.noname?'il nome è già incluso nel logo: non aggiungere la scritta del nome e usa solo il logo':`impaginazione: ${LAYOUTS[mine.layout]||LAYOUTS.h}; carattere del nome: ${font}`}`:`simbolo: ${SHAPES[mine.shape||0]}; impaginazione: ${LAYOUTS[mine.layout]||LAYOUTS.h}; fondo ${mine.dark?'scuro':'chiaro'}; carattere del nome: ${font}`)+(cols?`; colori scelti dal fondatore (da rispettare): ${cols}`:''):'da proporre (3 direzioni)';
+  const A=`RUOLO
+Agisci come direttore creativo e brand designer senior. Lavori per una nuova società italiana e devi consegnare un'identità completa e utilizzabile, non idee generiche.
+
+CONTESTO
+${ctx()||'- (compila i passi precedenti per arricchire questo blocco)'}
+
+SCELTE GIÀ FATTE
+- Denominazione: ${name} S.r.l.
+- Dominio principale: ${dom}
+- Slogan di partenza: ${nobj.slogan||'da proporre'}
+- Pronuncia: ${nobj.say||'da definire'}
+- Palette (primario, scuro, chiaro): ${pal.c.join(', ')}
+- Direzione logo: ${logoDesc}${noName}${storyBlock}
+
+POSIZIONAMENTO E TONO
+Percezione da trasmettere: ${v('fperc')||'affidabile e moderna'}. Valori: ${v('fvalues')||'qualità, trasparenza'}. Parla ai clienti: ${v('target')||'[clienti]'}. Voce: diretta, concreta, in italiano; niente frasi fatte né aggettivi vuoti.
+
+COSA DEVI CONSEGNARE (in quest'ordine)
+1. Sintesi strategica in 8 righe: promessa, pubblico, differenza rispetto ai concorrenti, tre parole chiave del marchio.
+2. Sistema di logo in SVG pulito e ottimizzato: versione primaria, orizzontale, verticale, monogramma, solo simbolo, negativo e monocromo. Forme geometriche semplici, nessuna clipart, nessun gradiente non necessario, testo convertito in tracciati oppure carattere indicato.
+3. Palette completa con valori HEX, RGB e uso consigliato, e verifica del contrasto WCAG AA per ogni coppia testo/sfondo.
+4. Tipografia: titoli e testi, con fallback di sistema e scala tipografica.
+5. Mini manuale d'uso: spazio di rispetto, dimensione minima, errori da evitare, favicon 32 px e icona social 512 px.
+6. Testi pronti: claim principale, 3 varianti di slogan, descrizione di 50 parole per i profili social, firma email, testo per il biglietto da visita.
+
+VINCOLI
+- Tutto in italiano. Se un'informazione manca, scrivi [DA COMPLETARE] invece di inventarla.
+- Nessun elemento che imiti marchi esistenti.
+- Non creare il sito web né la landing page: è una richiesta separata e facoltativa.
+- Mostra prima le tre direzioni di logo in miniatura, scegli la più forte e motiva in due righe, poi sviluppala.
+- Ogni file con un nome chiaro e una riga su come usarlo.
+
+CRITERIO DI RIUSCITA
+Un cliente che vede solo il logo e la descrizione di 50 parole deve capire in 5 secondi cosa fa ${name}, per chi, e perché fidarsi.`;
+  const C=`RUOLO
+Agisci come web designer e sviluppatore front-end senior. Devi realizzare il sito web di una nuova società italiana partendo da un'identità già definita: non cambiare nome, logo, colori e tono.
+
+CONTESTO
+${ctx()||'- (compila i passi precedenti per arricchire questo blocco)'}
+
+IDENTITÀ GIÀ DEFINITA (da rispettare)
+- Denominazione: ${name} S.r.l.
+- Dominio: ${dom}
+- Slogan di partenza: ${nobj.slogan||'da proporre'}
+- Palette (primario, scuro, chiaro): ${pal.c.join(', ')}
+- Direzione logo: ${logoDesc}
+- Carattere dei titoli: ${font}${noName}${storyBlock}
+
+POSIZIONAMENTO E TONO
+Percezione da trasmettere: ${v('fperc')||'affidabile e moderna'}. Valori: ${v('fvalues')||'qualità, trasparenza'}. Parla ai clienti: ${v('target')||'[clienti]'}. Voce: diretta, concreta, in italiano; niente frasi fatte né aggettivi vuoti.
+
+COSA DEVI CONSEGNARE (in quest'ordine)
+1. Landing page a pagina singola in HTML e CSS (un solo file, responsive, accessibile, senza librerie): intestazione con promessa, problema, soluzione, come funziona in 3 passi, prova di fiducia, domande frequenti, contatto, piè di pagina con ragione sociale "${name} S.r.l.", sede, P.IVA da inserire.
+2. Logo e colori applicati con coerenza: logo in intestazione e favicon, palette con contrasto WCAG AA verificato per ogni coppia testo/sfondo.
+3. Elementi di base per i motori di ricerca: titolo, descrizione, dati strutturati dell'organizzazione, testi alternativi per le immagini.
+4. Testi del sito pronti: claim principale, sottotitolo, testi di ogni sezione e testo del pulsante di contatto.
+
+VINCOLI
+- Tutto in italiano. Se un'informazione manca, scrivi [DA COMPLETARE] invece di inventarla.
+- Nessun elemento che imiti siti o marchi esistenti.
+- Un file con un nome chiaro e una riga su come pubblicarlo.
+
+CRITERIO DI RIUSCITA
+Chi apre la home deve capire in 5 secondi cosa fa ${name}, per chi, e come contattarla.`;
+  const B=`RUOLO
+Agisci come assistente di un commercialista italiano esperto di costituzione di società. Prepari il materiale per la pratica di una S.r.l.; la decisione finale spetta al notaio e al commercialista, quindi segnala ogni punto da far verificare.
+
+DATI
+- Denominazione proposta: ${S.chosen?name+' S.r.l.':'DA DEFINIRE: proponi tu 3 denominazioni complete di "S.r.l." coerenti con i dati sotto, con pro e contro, e indica quale sceglieresti'}
+- Sede: ${v('city')||'[DA COMPLETARE]'}
+- Soci: ${v('partners')||'[DA COMPLETARE]'}; fondatore: ${v('fname')||'[DA COMPLETARE]'}
+- Struttura: ${v('hold')||'[DA COMPLETARE]'}
+- Attività descritte dal fondatore: ${v('acts')||v('idea')||'[DA COMPLETARE]'}
+- Modello di ricavo: ${v('revenue')||'[DA COMPLETARE]'}; ambizione a 3 anni: ${v('ambition')||'[DA COMPLETARE]'}
+
+COSA DEVI PRODURRE
+1. Verifiche sulla denominazione: elenco ordinato di cosa controllare prima di depositarla (omonimie nel Registro delle Imprese, marchi UIBM, EUIPO e WIPO, domini, profili social) e come interpretare i risultati.
+2. Bozza di oggetto sociale: formulazione ampia ma coerente con le attività, in linguaggio da atto costitutivo, con le attività accessorie e strumentali.
+3. Codici ATECO candidati (primario e secondari) con motivazione e implicazioni su regime e adempimenti.
+4. Scelta della forma: S.r.l. ordinaria, semplificata o altre varianti disponibili oggi. Confronta capitale minimo, costi di notaio e imposte, governance, ingresso futuro di soci o investitori. Indica la data di aggiornamento delle norme che usi e dì dove non sei certo.
+5. Punti dello statuto da discutere (amministrazione, cessione quote, prelazione, clausole di uscita, poteri dell'amministratore), con due opzioni e pro e contro per ciascuno.
+6. Cronologia dei passi dall'idea all'avvio: PEC, firma digitale, conto per il capitale, atto dal notaio, iscrizione, partita IVA, INPS e INAIL, eventuali SCIA o licenze di settore, consulente del lavoro, sistema di fatturazione.
+7. Preventivo di massima dei costi iniziali e ricorrenti, con intervalli e ipotesi esplicite.
+8. Elenco di domande da portare al notaio e al commercialista.
+
+VINCOLI
+- Italiano, frasi brevi, tabelle dove servono.
+- Niente consigli fiscali personalizzati come se fossero certi: indica sempre "da verificare con il professionista".
+- Se manca un dato, fai la domanda prima di ipotizzare.`;
+  return [{t:'Brand e logo',x:A},{t:'Costituzione della S.r.l.',x:B},{t:'Sito web (facoltativo)',x:C}];
+}
+async function refine(){
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='Il perfezionamento con Claude non è disponibile in questa vista.';render();return}
+  S.busy='refine';S.err='';render();
+  try{
+    const r=await sample(`Migliora questo prompt senza cambiarne scopo e struttura: elimina ambiguità, aggiungi criteri di accettazione misurabili dove mancano, mantieni i valori scelti (nome, dominio, palette, carattere) e le parti [DA COMPLETARE]. Restituisci solo il prompt migliorato, in italiano, senza commenti.\n\n${S.prompts[S.ptab].x}`,{cache:false,modelTier:'complex'});
+    if(r&&r.text)S.prompts[S.ptab].x=r.text.trim();
+  }catch(e){S.err='Perfezionamento non riuscito'+(e&&e.message?': '+e.message:'.')}
+  S.busy='';render();
+}
+
+/* ---------- viste ---------- */
+function viewForm(i){const F=FORMS[i];
+  return `<section class="panel"><h2>${esc(F.t)}</h2><p class="lead">${esc(F.l)}</p><div class="grid">${F.f.map(fieldHTML).join('')}</div>${navHTML()}</section>`}
+function navHTML(next){return `<div class="nav"><button class="btn ghost" data-go="${S.step-1}" ${S.step===0?'disabled':''}>Indietro</button><button class="btn" data-go="${S.step+1}" ${S.step===STEPS.length-1?'disabled':''}>${next||'Avanti'}</button></div>`}
+const NICE={1:'prodotti chimici',2:'vernici e coloranti',3:'cosmetici e detergenti',4:'oli e combustibili industriali',5:'prodotti farmaceutici',6:'metalli comuni',7:'macchine',8:'utensili manuali',9:'software, app e apparecchi elettronici o scientifici',10:'apparecchi medici',11:'illuminazione, riscaldamento e impianti sanitari',12:'veicoli',13:'armi da fuoco',14:'gioielli e orologi',15:'strumenti musicali',16:'carta, stampati e cancelleria',17:'gomma e materiali isolanti',18:'pelletteria e borse',19:'materiali da costruzione non metallici',20:'mobili',21:'utensili e stoviglie per la casa',22:'corde, tende e sacchi',23:'filati',24:'tessuti',25:'abbigliamento e calzature',26:'merletti e bottoni',27:'tappeti e rivestimenti per pavimenti',28:'giochi e articoli sportivi',29:'carne, pesce, latticini e conserve',30:'caffè, pane e pasticceria',31:'prodotti agricoli e piante',32:'birre e bevande analcoliche',33:'bevande alcoliche',34:'tabacco',35:`pubblicità, gestione d'impresa e commercio al dettaglio`,36:'assicurazioni, finanza e immobiliare',37:'costruzione, riparazione e installazione',38:'telecomunicazioni',39:'trasporto e logistica',40:'trattamento di materiali',41:'istruzione, formazione e intrattenimento',42:'servizi tecnologici, programmazione, software come servizio e ricerca scientifica',43:'ristorazione e alloggio',44:'servizi medici e veterinari',45:'servizi legali e di sicurezza'};
+function niceNote(t){const ns=new Set();
+  String(t||'').replace(/class[ei]\s+((?:\d{1,2}\s*(?:,|;|\/|-|e|ed|o)?\s*)+)/gi,(m,g)=>{(g.match(/\d{1,2}/g)||[]).forEach(x=>{if(NICE[+x])ns.add(+x)});return m});
+  if(!ns.size)return '';
+  return `<p class='hint' style='margin:4px 0 0;font-size:13px'><b>Classi di Nizza</b> (le categorie di prodotti e servizi con cui si registra un marchio): ${[...ns].sort((a,b)=>a-b).map(n=>`<b>${n}</b> = ${esc(NICE[n])}`).join('; ')}.</p>`}
+function nameCard(n,i){const on=S.short.includes(n.name);
+  return `<article class="ncard${on?' sel':''}"><span class="tag">${esc(n.style||'Proposta')}</span><div class="nm">${esc(n.name)}</div><div class="srl">${esc(n.name.toUpperCase())} S.R.L.</div>
+  ${n.say?`<p><b>Si legge:</b> ${esc(n.say)}</p>`:''}${n.why?`<p>${esc(n.why)}</p>`:''}${n.slogan?`<p><i>${esc(n.slogan)}</i></p>`:''}${n.risk?`<p class="risk">Attenzione: ${esc(n.risk)}</p>`:''}${niceNote((n.risk||'')+' '+(n.why||''))}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ${on?'':'ghost'}" data-short="${i}" aria-pressed="${on}">${on?'Nella rosa ✓':'Aggiungi alla rosa'}</button>${on?'':`<button class="btn sm ghost" data-discard="${i}">Scarta</button>`}</div></article>`}
+function viewNames(){
+  const busy=S.busy==='names';
+  return `<section class="panel"><h2>Proposte di nome</h2><p class="lead">Claude legge le tue risposte e propone 12 nomi. Aggiungi alla rosa tutti quelli che ti piacciono: nel passo dopo li confronti con vantaggi, risonanza del marchio e storytelling.</p>
+  <button class="btn" data-act="gen" ${busy?'disabled':''}>${busy?'<span class="spin"></span> Claude sta pensando…':(S.names.length?'Genera altri 12 nomi':'Genera i nomi')}</button>
+  ${S.err?`<div class="msg bad" role="alert">${esc(S.err)}</div>`:''}
+  ${S.names.length?`<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Cosa indicano i tipi di nome</summary><ul style="margin:8px 0 0;padding-left:18px;font-size:14px"><li><b>Inventato</b>: parola nuova, senza significato preesistente. Facile da registrare come marchio, ma va spiegata.</li><li><b>Descrittivo</b>: dice cosa fai. Chiaro subito, ma debole come marchio e difficile da proteggere.</li><li><b>Evocativo</b>: richiama un'immagine o un'idea legata all'attività, senza descriverla.</li><li><b>Cognome del fondatore</b>: personale e credibile, lega la società alla persona.</li><li><b>Acronimo</b>: sigla pronunciabile fatta con le iniziali. Compatta, ma fredda: va spiegata.</li><li><b>Latino o classico</b>: radice antica, suono autorevole.</li><li><b>Parola straniera</b> e <b>Lingua</b>: termine o variante in un'altra lingua, per respiro internazionale o un suono particolare.</li><li><b>Tuo</b>: nome inserito da te.</li></ul></details><div class="names">${S.names.map(nameCard).join('')}</div>`:''}
+  <div style="margin-top:22px"><label class="lbl" for="manual">Hai già uno o più nomi in mente? <span class="hint">Separali con virgola o a capo. Puoi scrivere anche parole o una frase da cui partire per acronimi e traduzioni.</span></label>
+  <textarea id="manual" placeholder="Es. Aurora, Nordica Costruzioni, Casa e Futuro">${esc(S.manual)}</textarea>
+  <div class="chips" style="margin-top:10px" role="group" aria-label="Lingue per le varianti">${['Latino','Inglese','Francese','Spagnolo','Tedesco','Greco','Giapponese'].map(l=>`<button type="button" class="chip" data-lang="${l}" aria-pressed="${(S.langs||[]).includes(l)}">${l}</button>`).join('')}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" data-act="addname">Aggiungi come nomi</button><button class="btn ghost" data-act="acro" ${S.busy==='acro'||S.busy==='trans'?'disabled':''}>${S.busy==='acro'?'<span class="spin"></span> Creo gli acronimi…':'Crea acronimi dalle parole'}</button><button class="btn ghost" data-act="trans" ${S.busy==='acro'||S.busy==='trans'?'disabled':''}>${S.busy==='trans'?'<span class="spin"></span> Traduco…':'Varianti nelle lingue scelte'}</button></div></div>
+  <div style="margin-top:22px"><label class="lbl" for="thought">Oppure parti da un pensiero <span class="hint">Scrivilo come ti viene: un'idea, una sensazione, una frase. Claude ne ricava le parole chiave e le varianti dei nomi.</span></label><textarea id="thought" placeholder="Es. voglio un posto dove le famiglie si sentono a casa, con un tocco di mare">${esc(S.thought||'')}</textarea><div id="dictpreview" class="hint" aria-live="polite" style="min-height:1.4em;margin-top:6px"></div><div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${DICT_OK?`<button class="btn ghost" data-act="dictate" aria-pressed="${dictOn}">${dictOn?'Ferma dettatura':'Detta a voce'}</button>`:''}<button class="btn ghost" data-act="thought" ${S.busy==='thought'?'disabled':''}>${S.busy==='thought'?'<span class="spin"></span> Ricavo parole e varianti…':'Ricava parole e varianti dal pensiero'}</button></div></div>
+  ${S.archive.length?`<details style="margin-top:22px"><summary style="cursor:pointer;font-weight:600">Archivio provvisorio (${S.archive.length})</summary><p class="hint" style="margin:8px 0">Nomi scartati o non scelti. Puoi recuperarli. L'archivio si svuota quando arrivi al prompt finale.</p><div class="chips">${S.archive.map((a,i)=>`<span style="display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px">${esc(a.name)}<button class="btn sm ghost" data-restore="${i}">Recupera</button></span>`).join('')}</div></details>`:''}
+  <p class="note">La denominazione deve contenere "S.r.l." e non essere identica a una già iscritta. Il controllo nel Registro delle Imprese e sui marchi (UIBM, EUIPO) resta da fare: qui non è verificato.</p>
+  <p class="lead" style="margin:16px 0 0"><b>${S.short.length}</b> nomi nella rosa.</p>${navHTML('Confronta la rosa')}</section>`}
+function wireDict(d){
+  DICT=d;
+  d.onPartial(({text})=>{const el=$('dictpreview');if(el)el.textContent=text||''});
+  d.onFinal(({text})=>{const t=(text||'').trim();if(!t)return;S.thought=(S.thought?S.thought.trimEnd()+' ':'')+t;const ta=$('thought');if(ta)ta.value=S.thought;const el=$('dictpreview');if(el)el.textContent='';save()});
+  d.onState(({state})=>{dictOn=state==='listening';if(!dictOn){const el=$('dictpreview');if(el)el.textContent=''}render()});
+}
+function initDict(){try{claude.use('dictation').then(d=>{DICT_OK=!!d;if(d)wireDict(d);render()}).catch(()=>{DICT_OK=false})}catch(e){DICT_OK=false}}
+async function dictate(){
+  if(!DICT){try{const d=await claude.use('dictation');if(d)wireDict(d);DICT_OK=!!d}catch(e){DICT_OK=false}}
+  if(!DICT){S.err='La dettatura non è disponibile in questa vista: scrivi il pensiero a mano.';return render()}
+  if(dictOn){dictOn=false;try{await DICT.stop()}catch(e){}return render()}
+  S.err='';dictOn=true;render();
+  try{await DICT.start()}catch(e){dictOn=false;S.err=e&&e.code==='not_granted'?'Dettatura non consentita: scrivi il pensiero a mano.':'Dettatura non avviata: riprova o scrivi il pensiero a mano.';render()}
+}
+async function thoughtVariants(){
+  const src=(S.thought||'').trim();
+  if(!src){S.err='Scrivi prima un pensiero da cui partire.';return render()}
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='thought';S.err='';render();
+  const langs=(S.langs||[]).length?`Includi anche varianti nelle lingue: ${S.langs.join(', ')}.`:'';
+  const p=`Sei un esperto di naming per società italiane. Parti da questo pensiero, scritto dal fondatore: "${src}".\n\nPasso 1: estrai da questo pensiero 6-8 parole chiave (sostantivi, aggettivi, immagini).\nPasso 2: per ogni parola chiave proponi 2 varianti di nome: una parola nuova derivata (composta, abbreviata, con suffisso o troncata) e, se utile, una variante in un'altra lingua. ${langs}\nNomi senza "S.r.l.", senza accenti né trattini, pronunciabili da un italiano, massimo 12 lettere, massimo 14 nomi in totale.\n\nProfilo della società, se disponibile:\n${ctx()||'- non ancora compilato'}\n\nRegole: in "why" scrivi la parola chiave da cui deriva il nome e perché la variante la richiama. In "style" scrivi "Dal pensiero". In "risk" segnala rischi reali (suono, significato, omonimie probabili). Evita marchi noti.\nRispondi solo con JSON: {"names":[{"name":"","style":"","why":"","slogan":"","say":"","risk":""}]}`;
+  try{
+    const r=await sample.json(p,{cache:false});
+    const add=((r&&r.names)||[]).filter(x=>x&&typeof x.name==='string'&&slug(x.name).length>=3).map(x=>({name:cap(x.name.trim()),style:String(x.style||'Dal pensiero'),why:String(x.why||''),slogan:String(x.slogan||''),say:String(x.say||''),risk:String(x.risk||''),palette:[],symbol:null}));
+    const have=new Set([...S.names,...S.archive].map(x=>slug(x.name)));
+    const fresh=add.filter(x=>!have.has(slug(x.name)));
+    if(!fresh.length)S.err='Nessuna variante nuova dal pensiero. Prova a scrivere qualcosa di più preciso.';
+    S.names=S.names.concat(fresh);
+  }catch(e){S.err=sampleErr(e)}
+  S.busy='';render();
+}
+function priceTxt(a){return a&&a.price!=null?` · circa ${a.price.toFixed(2).replace('.',',')} per il primo periodo`:''}
+function viewDomains(){
+  if(!S.short.length)return `<section class="panel"><h2>Domini</h2><p class="lead">Scegli prima almeno un nome nel passo precedente.</p>${navHTML()}</section>`;
+  const R=reco(),busy=S.domState==='busy';
+  let status='';
+  if(S.domState==='nomcp')status='<div class="msg warn">Il controllo automatico richiede il connettore Vercel. Usa i link per verificare ogni dominio a mano.</div>';
+  if(S.domState==='noparse')status='<div class="msg warn">Il connettore ha risposto in un formato che non riesco a leggere. Usa i link per verificare a mano.</div>';
+  if(S.domState==='err')status=`<div class="msg bad" role="alert">${esc(S.domErr)}</div>`;
+  const recoHTML=S.domState==='done'?(R?`<div class="reco"><span class="star">CONSIGLIATO</span><p style="margin:8px 0 4px"><b>${esc(R.domain)}</b> per il nome <b>${esc(R.name)}</b></p><p style="margin:0;font-size:14px">${esc(R.domain)} è libero${R.domain.endsWith('.it')?', adatto a un mercato italiano':R.domain.endsWith('.com')?', l\'estensione più riconoscibile ovunque':''}; il nome ha ${slug(R.name).length} lettere e nessun trattino. Mercato scelto: ${esc(S.f.market||'Italia')}.</p><button class="btn sm" style="margin-top:10px" data-pick="${esc(R.name)}|${esc(R.domain)}">Scegli questa coppia</button></div>`:'<div class="msg warn">Nessun dominio libero tra quelli controllati. Prova altri nomi o altre estensioni nel passo Stile.</div>'):'';
+  return `<section class="panel"><h2>Domini</h2><p class="lead">Per ogni finalista controllo ${[...new Set([...(S.f.tlds||[]),'it','com'])].map(t=>'.'+t).join(', ')} con il nome senza spazi né trattini.</p>
+  <button class="btn" data-act="check" ${busy?'disabled':''}>${busy?'<span class="spin"></span> Controllo in corso…':(S.domState==='done'?'Ricontrolla':'Controlla la disponibilità')}</button>${status}${recoHTML}
+  <div class="reco" style="margin:16px 0"><b>Hai già un dominio in mente?</b><p style="margin:6px 0 10px;font-size:14px">Scrivilo per intero, per esempio nome.net, e scegli a quale nome associarlo. Lo controllo insieme agli altri.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="mdom" placeholder="nome.estensione" value="${esc(S.mdom||'')}" style="flex:1;min-width:180px" aria-label="Dominio"><select id="mdomn" aria-label="Nome a cui associarlo">${S.short.map(n=>`<option${n===(S.mdomn&&S.short.includes(S.mdomn)?S.mdomn:(S.chosen&&S.short.includes(S.chosen)?S.chosen:S.short[0]))?' selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn" data-act="adddom" ${busy?'disabled':''}>Aggiungi e controlla</button></div>${S.derr?`<div class="msg bad" role="alert" style="margin-top:10px">${esc(S.derr)}</div>`:''}</div>
+  <div class="dom">${S.short.map(n=>`<div class="dgroup"><h3>${esc(n)} ${S.chosen===n?'<span class="star">NOME SCELTO</span>':''}</h3>
+   ${candidates(n).map(d=>{const a=S.dom[d];const st=!a||a.free===null?'<span class="st unk">DA VERIFICARE</span>':a.free?'<span class="st free">LIBERO</span>':'<span class="st taken">OCCUPATO</span>';
+     return `<div class="drow"><code>${esc(d)}</code>${st}${R&&R.domain===d?'<span class="star">★</span>':''}<span style="font-size:13px;color:var(--muted)">${esc(priceTxt(a).replace(' · ',''))}</span>${((S.xdom||{})[n]||[]).includes(d)?`<span class="tag">Manuale</span><button class="btn sm ghost" data-rmdom="${esc(n)}|${esc(d)}">Rimuovi</button>`:''}${a&&a.free?`<button class="btn sm ghost" data-pick="${esc(n)}|${esc(d)}" aria-pressed="${S.pickDom===d}">${S.pickDom===d?'Scelto ✓':'Scegli'}</button>`:''}<a class="btn sm ghost" href="https://www.namecheap.com/domains/registration/results/?domain=${encodeURIComponent(d)}" target="_blank" rel="noopener">Verifica</a><a class="btn sm ghost" href="https://search.register.it/search?domain=${encodeURIComponent(d)}" target="_blank" rel="noopener">Register.it</a><a class="btn sm ghost" href="https://www.google.com/search?q=${encodeURIComponent('"'+d+'" OR "'+n+'"')}" target="_blank" rel="noopener">Google</a></div>`}).join('')}
+   <div style="margin-top:10px"><button class="btn sm ${S.chosen===n?'':'ghost'}" data-choose="${esc(n)}">${S.chosen===n?'Nome scelto ✓':'Scegli questo nome'}</button></div></div>`).join('')}</div>
+  <p class="note">"Libero" vale al momento del controllo. Registra il dominio presto e solo dopo aver verificato marchio e denominazione.</p>${navHTML('Vai al logo')}</section>`}
+function baseLogo(x){return Object.assign({pal:palFor()[0].c,layout:'h',font:0,dark:false,size:1,dx:0,dy:0,rot:0,at:0,rep:false,caps:'',mono:'',bgc:'',sc:'',lcol:[]},x)}
+function pushPrev(n,m){S.mprev=S.mprev||{};S.mprev[n]=JSON.parse(JSON.stringify(Object.assign({},m,{img:undefined})))}
+function refreshPrev(){const pv=$('lgprev');if(pv)pv.innerHTML=curSVG()||''}
+function logoAuto(m){const [a,b,l]=m.pal||palFor()[0].c,d=!!m.dark;return {bg:d?b:l,ink:d?l:b,sc:a}}
+function dname(name,m){const s=cap(name),c=m&&m.caps;return c==='upper'?s.toUpperCase():c==='lower'?s.toLowerCase():s}
+function textW(str,fo,fs){try{const c=document.createElement('canvas').getContext('2d');c.font=`${fo.w} ${fs}px "${fo.f}", sans-serif`;const w=c.measureText(str).width;if(w>0)return Math.round(w)}catch(e){}return Math.round(str.length*fs*fo.k)}
+function loadLogo(f){
+  S.merr='';if(!f||!S.chosen)return;
+  if(!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)){S.merr='Formato non supportato. Usa PNG, JPG, WebP o SVG.';return render()}
+  if(f.size>5*1024*1024){S.merr='File troppo grande: massimo 5 MB.';return render()}
+  const n=S.chosen,rd=new FileReader();
+  rd.onerror=()=>{S.merr='Lettura del file non riuscita.';render()};
+  rd.onload=()=>{const url=String(rd.result);
+    const set=u=>{S.mine[n]=baseLogo({kind:'img',img:u});S.merr='';S.mnote='';render()};
+    if(f.type==='image/svg+xml'){if(url.length>400000){S.merr='SVG troppo pesante: massimo 300 KB.';return render()}set(url);return}
+    const im=new Image();
+    im.onload=()=>{const k=Math.min(1,512/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(c.toDataURL(f.type==='image/png'?'image/png':'image/webp',.9))};
+    im.onerror=()=>{S.merr='Immagine non leggibile.';render()};im.src=url};
+  rd.readAsDataURL(f);
+}
+async function symBlob(m,pal){
+  const src=m.kind==='img'?m.img:'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256"><rect width="64" height="64" fill="#ffffff"/>${shape(m.shape||0,pal[0],pal[1],'#ffffff')}</svg>`);
+  return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const w=im.naturalWidth||im.width||256,h=im.naturalHeight||im.height||256,k=Math.min(1,512/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png')};im.onerror=()=>rej(new Error('immagine'));im.src=src})
+}
+async function mdescLogo(){
+  const n=S.chosen,d=(S.mdesc||'').trim();
+  if(!d){S.merr='Descrivi prima il logo che vuoi.';return render()}
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.merr='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='mlogo';S.merr='';render();
+  const p=`Traduci la descrizione di un logo nei parametri di un generatore di loghi vettoriali.\n\nNome: ${n}\nDescrizione: ${d}\nProfilo:\n${ctx()||'- non compilato'}\n\nParametri: shape 0-11 (${SHAPES.map((s,i)=>i+' '+s).join(', ')}); layout h (simbolo a sinistra del nome), r (a destra), s (sopra), b (sotto), i (dentro la scritta), o (solo simbolo); font 0-${FONTS.length-1} (${FONTS.map((f,i)=>i+' '+f.f).join(', ')}); dark true o false (fondo scuro); palette: due colori HEX, primario e scuro.\nScegli la combinazione più fedele alla descrizione. Rispondi solo con JSON: {"shape":0,"layout":"h","font":0,"dark":false,"palette":["#primario","#scuro"],"why":"una frase"}`;
+  try{
+    const r=await sample.json(p,{cache:false});
+    const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+    const m=baseLogo({kind:'gen',shape:Number.isInteger(r.shape)?((r.shape%12)+12)%12:0,layout:(typeof r.layout==='string'&&r.layout.length===1&&'hrsbio'.includes(r.layout))?r.layout:'h',font:Number.isInteger(r.font)?Math.abs(r.font)%FONTS.length:0,dark:r.dark===true});
+    if(Array.isArray(r.palette)&&hex(r.palette[0])&&hex(r.palette[1]))m.pal=[r.palette[0],r.palette[1],'#f2f4f7'];
+    S.mine[n]=m;S.mnote=String(r.why||'');S.mdesc='';
+  }catch(e){S.merr=sampleErr(e)}
+  S.busy='';render();
+}
+async function modifyLogo(){
+  const n=S.chosen,m=S.mine[n],d=(S.mdesc||'').trim();
+  if(!m){S.merr='Crea o carica prima un logo, poi descrivi le modifiche.';return render()}
+  if(!d){S.merr='Scrivi la modifica da fare al logo o alla scritta.';return render()}
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.merr='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='mmod';S.merr='';render();
+  const pal=m.pal||palFor()[0].c,full=dname(n,m);
+  const cur={layout:m.layout,at:m.at||0,rep:!!m.rep,size:m.size||1,dx:m.dx||0,dy:m.dy||0,rot:m.rot||0,dark:!!m.dark,font:m.font||0,caps:m.caps||'',bgc:m.bgc||'',sc:m.sc||'',lcol:Array.from({length:full.length},(_,i)=>(m.lcol&&m.lcol[i])||'')};
+  if(m.kind==='img'){cur.mono=m.mono||'';cur.noname=!!m.noname}else cur.shape=m.shape||0;
+  const p=`Modifichi un logo già esistente seguendo le istruzioni del fondatore.\n\nNome: ${n}. Lettere con la loro posizione: ${[...full].map((c,i)=>i+'='+c).join(', ')}.\nIstruzione: ${d}\nParametri attuali: ${JSON.stringify(cur)}\n\nSignificato dei parametri: layout h (logo a sinistra del nome), r (a destra), s (sopra), b (sotto), i (dentro la scritta), o (solo logo); at = posizione nella scritta (0 = prima lettera) usata con layout i; rep true = il logo prende il posto della lettera in posizione at, false = viene inserito prima di essa; size 0.5-2 (dimensione del logo, 1 normale); dx e dy da -30 a 30 (spostamento, dx positivo verso destra, dy positivo verso il basso); rot gradi 0-359 in senso orario applicati all'immagine ORIGINALE così come la vedi (0 = com'è); dark true o false (fondo scuro, cambia i colori automatici); font 0-${FONTS.length-1} (${FONTS.map((f,i)=>i+' '+f.f).join(', ')}); caps '' (normale), 'upper' (maiuscolo), 'lower' (minuscolo); bgc colore dello sfondo in HEX oppure '' per automatico; sc colore del simbolo in HEX oppure '' per automatico (vale per il simbolo generato e per la scritta S.R.L.); lcol colori delle singole lettere: un array con un valore HEX oppure '' per ogni lettera, nell'ordine delle lettere${m.kind==='img'?`; mono '' (colori originali), 'k' (tutto nero), 'w' (tutto bianco); noname true o false (true = elimina il nome dalla composizione perché è già incluso nel logo caricato)`:`; shape 0-11 (${SHAPES.map((s,i)=>i+' '+s).join(', ')})`}; palette null oppure due colori HEX [primario, scuro] per cambiare i colori automatici.\n\nRegole: cambia SOLO ciò che l'istruzione chiede e lascia gli altri parametri come sono. Se hai l'immagine del simbolo, usala per istruzioni di orientamento come "puntino verso l'alto": individua dove si trova ora l'elemento indicato e calcola rot in modo che finisca nella direzione richiesta (se è già in alto, rot 0). Se il logo prende il posto di una lettera usa layout i con rep true e at uguale alla posizione di quella lettera ("prima lettera" = 0, "ultima lettera" = ${full.length-1}).\nRispondi solo con JSON con tutti i parametri: {"layout":"","at":0,"rep":false,"size":1,"dx":0,"dy":0,"rot":0,"dark":false,"font":0,"caps":"","bgc":"","sc":"","lcol":[],"mono":"","noname":false,"shape":0,"palette":null,"why":"una frase che dice cosa hai cambiato"}`;
+  const opts={cache:false,modelTier:'complex'};let seen=false;
+  try{const lim=sample.limits?await sample.limits():null;if(lim&&lim.images){opts.images=[await symBlob(m,pal)];seen=true}}catch(e){}
+  try{
+    const r=await sample.json(p,opts);
+    if(!r||typeof r!=='object')throw new Error('Risposta non utilizzabile.');
+    const num=(x,lo,hi,df)=>{x=+x;return Number.isFinite(x)?Math.max(lo,Math.min(hi,x)):df};
+    const hex=x=>typeof x==='string'&&/^#[0-9a-f]{6}$/i.test(x);
+    const col=(x,old)=>hex(x)?x:(x===''?'':(old||''));
+    pushPrev(n,m);
+    if(typeof r.layout==='string'&&r.layout.length===1&&'hrsbio'.includes(r.layout))m.layout=r.layout;
+    m.at=Math.round(num(r.at,0,full.length,m.at||0));m.rep=r.rep===true;
+    m.size=num(r.size,.5,2,m.size||1);m.dx=Math.round(num(r.dx,-30,30,m.dx||0));m.dy=Math.round(num(r.dy,-30,30,m.dy||0));
+    m.rot=((Math.round(num(r.rot,-360,720,m.rot||0))%360)+360)%360;
+    m.dark=r.dark===true;
+    m.font=Number.isInteger(r.font)?Math.abs(r.font)%FONTS.length:(m.font||0);
+    m.caps=['','upper','lower'].includes(r.caps)?r.caps:(m.caps||'');
+    m.bgc=col(r.bgc,m.bgc);m.sc=col(r.sc,m.sc);
+    if(Array.isArray(r.lcol))m.lcol=Array.from({length:full.length},(_,i)=>hex(r.lcol[i])?r.lcol[i]:'');
+    if(m.kind==='img'){m.mono=['','k','w'].includes(r.mono)?r.mono:(m.mono||'');if(typeof r.noname==='boolean')m.noname=r.noname}
+    else if(Number.isInteger(r.shape))m.shape=((r.shape%12)+12)%12;
+    if(Array.isArray(r.palette)&&hex(r.palette[0])&&hex(r.palette[1]))m.pal=[r.palette[0],r.palette[1],'#f2f4f7'];
+    S.mnote=String(r.why||'')+(seen?'':` Non ho potuto vedere il logo: controlla l'orientamento.`);
+    S.mdesc='';
+  }catch(e){S.merr=sampleErr(e)}
+  S.busy='';render();
+}
+function makeVariants(n,m){
+  const pals=palFor(),vn=S.vn||0,full=dname(n,m),r=rng(hash(n)+vn*7919+13);
+  const order=pals.map((_,i)=>i).sort((x,y)=>((x*37+hash(n))%11)-((y*37+hash(n))%11)||x-y);
+  return [0,1,2].map(i=>{const k=vn*3+i,p=pals[order[k%order.length]].c,sch=k%4;
+    const lcol=[...full].map((ch,j)=>(sch===1&&j===0)||(sch===2&&j===full.length-1)||(sch===3&&/[aeiouàèéìòù]/i.test(ch))?p[0]:'');
+    return {pal:p,dark:r()<.4,font:Math.floor(r()*FONTS.length),lcol}})
+}
+function curSVG(){const n=S.chosen,m=n&&S.mine[n];return m?logoSVG(n,m):null}
+function viewLogos(){
+  if(!S.chosen&&S.short.length)S.chosen=S.short[0];
+  if(!S.chosen)return `<section class="panel"><h2>Logo</h2><p class="lead">Scegli un nome nel passo Nomi per creare il logo.</p>${navHTML()}</section>`;
+  const n=S.chosen,m=S.mine[n];
+  if(m&&!'hrsbio'.includes(m.layout))m.layout='h';
+  const opt=(arr,cur)=>{const has=arr.some(([v])=>String(v)===String(cur));return (has?arr:[...arr,[cur,'Personalizzato ('+cur+')']]).map(([v,l])=>`<option value='${esc(String(v))}'${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`).join('')};
+  const box=(t,h,inner)=>`<div class='reco story' style='background:var(--paper);border-color:var(--line);border-width:1px;margin-top:18px'><h3 style='font-size:20px;margin:0 0 4px'>${t}</h3>${h?`<p class='hint' style='margin:0 0 12px'>${h}</p>`:''}${inner}</div>`;
+  const spin=`<span class='spin'></span> `;
+  const head=`<h2>Logo per ${esc(n)}</h2><p class="lead">Crea il logo, aggiungilo al nome e personalizza ogni colore. Poi puoi chiedere modifiche a parole e scegliere tra tre varianti.</p><div class="grid"><div><label class="lbl" for="lname">Nome</label><select id="lname">${S.short.map(x=>`<option${x===n?' selected':''}>${esc(x)}</option>`).join('')}</select></div></div>`;
+  const err=S.merr?`<div class='msg bad' role='alert'>${esc(S.merr)}</div>`:'';
+  const fileIn=`<div style='margin:12px 0'><label class='btn' for='logofile' style='display:inline-block;cursor:pointer'>Carica il tuo logo</label><input type='file' id='logofile' accept='image/png,image/jpeg,image/webp,image/svg+xml' style='display:none'><span class='hint' style='margin-left:10px'>PNG, JPG, WebP o SVG, fino a 5 MB</span></div>`;
+  if(!m){
+    return `<section class="panel">${head}${box('1. Carica o crea il logo','Se hai già un logo caricalo. Altrimenti descrivilo a parole o parti da un simbolo base. Poi lo potrai adattare al nome e ai colori.',`<p style='margin:0;font-weight:600'>Hai già un logo?</p>${fileIn}<p style='margin:14px 0 6px;font-weight:600'>Oppure creane uno</p><label class='lbl' for='mdesc'>Descrivi il logo</label><textarea id='mdesc' placeholder="Es. un arco di pietra, tono sobrio, colori caldi">${esc(S.mdesc||'')}</textarea><div style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0'><button class='btn' data-act='mdesc' ${S.busy==='mlogo'?'disabled':''}>${S.busy==='mlogo'?spin+'Creo il logo…':'Crea da descrizione'}</button><button class='btn ghost' data-act='mbuild'>Parti da un simbolo base</button></div>${err}`)}${navHTML('Vai al prompt')}</section>`}
+  const au=logoAuto(m),full=dname(n,m),nn=m.kind==='img'&&!!m.noname;
+  const lay=[['h','A sinistra del nome'],['r','A destra del nome'],['s','Sopra il nome'],['b','Sotto il nome'],['i','Dentro la scritta'],['o','Solo logo']];
+  const pos=Array.from({length:full.length+1},(_,i)=>[i,i<full.length?`${m.rep?'Al posto di':'Prima di'} «${full[i]}»`:'Alla fine della scritta']).filter(([i])=>!(m.rep&&i===full.length));
+  const at=Math.max(0,Math.min(full.length,+m.at||0));
+  const rg=(k,l)=>`<div><label class='lbl' for='mr-${k}'>${l}</label><input type='range' id='mr-${k}' data-mr='${k}' min='-30' max='30' step='2' value='${+m[k]||0}'></div>`;
+  const inl=m.layout==='i'?`<div><label class='lbl' for='m-at'>Dove nella scritta</label><select id='m-at' data-m='at'>${opt(pos,at)}</select></div><div><label class='lbl' for='m-rep'>Come</label><select id='m-rep' data-m='rep'>${opt([['false','Inserito tra le lettere'],['true','Al posto di una lettera']],String(!!m.rep))}</select></div>`:'';
+  const prev=`<div class='summary' style='margin:14px 0 0;align-items:flex-start'><div class='lg' id='lgprev' style='width:min(100%,380px)'>${logoSVG(n,m)}</div><div>${S.mnote?`<p class='hint' style='max-width:38ch'>${esc(S.mnote)}</p>`:''}<div style='display:flex;gap:8px;flex-wrap:wrap'><button class='btn ghost' data-act='copysvg'>Copia SVG</button><button class='btn ghost' data-act='mdel'>Elimina il logo</button></div><div style='margin-top:12px'><p class='hint' style='margin:0'>Hai un altro logo? Caricandolo sostituisci questo.</p>${fileIn}<button class='btn sm ghost' data-act='mbuild'>Oppure parti da un simbolo base</button></div></div></div><p class='note'>Il file SVG usa il carattere ${esc((FONTS[m.font]||FONTS[0]).f)} da Google Fonts: per la consegna finale fai convertire il testo in tracciati.</p>`;
+  const sizeRot=`<div><label class='lbl' for='m-size'>Dimensione del logo</label><select id='m-size' data-m='size'>${opt([[0.7,'Piccolo'],[1,'Medio'],[1.3,'Grande'],[1.6,'Molto grande']],m.size||1)}</select></div><div><label class='lbl' for='m-rot'>Rotazione del simbolo</label><select id='m-rot' data-m='rot'>${opt([[0,'Come creato'],[90,'90° in senso orario'],[180,'180°'],[270,'270° in senso orario']],+m.rot||0)}</select></div>${rg('dx','Sposta a destra o a sinistra')}${rg('dy','Sposta in alto o in basso')}`;
+  const addBox=box(nn?'2. Posizione del logo':'2. Aggiungilo al nome',nn?'Il nome è già nel logo: qui regoli solo dimensione e posizione.':'Scegli dove sta il logo rispetto alla scritta, anche al posto di una lettera.',`<div class='grid'>${nn?'':`<div><label class='lbl' for='m-layout'>Posizione del logo</label><select id='m-layout' data-m='layout'>${opt(lay,m.layout)}</select></div>${inl}`}${sizeRot}${nn?'':`<div><label class='lbl' for='m-font'>Carattere della scritta</label><select id='m-font' data-m='font'>${opt(FONTS.map((f,i)=>[i,f.f]),m.font||0)}</select></div><div><label class='lbl' for='m-caps'>Scritta</label><select id='m-caps' data-m='caps'>${opt([['','Iniziale maiuscola'],['upper','TUTTO MAIUSCOLO'],['lower','tutto minuscolo']],m.caps||'')}</select></div>`}</div>`);
+  const lc=[...full].map((c,i)=>`<label style='display:flex;flex-direction:column;align-items:center;gap:4px;font:600 15px var(--mono)'>${esc(c)}<input type='color' data-lc='${i}' value='${(m.lcol&&m.lcol[i])||au.ink}' aria-label='Colore della lettera ${esc(c)}' style='width:40px;height:36px;padding:0'></label>`).join('');
+  const symCtl=m.kind==='img'?`<div><label class='lbl' for='m-mono'>Colore del logo caricato</label><select id='m-mono' data-m='mono'>${opt([['','Colori originali'],['k','Tutto nero'],['w','Tutto bianco']],m.mono||'')}</select></div>`:`<div><label class='lbl' for='scol'>Colore del simbolo</label><input type='color' id='scol' value='${m.sc||au.sc}' style='width:100%;height:40px'></div>`;
+  const colBox=box('3. Colori',nn?'Scegli il colore dello sfondo dietro il logo.':'Cambia il colore dello sfondo, del simbolo e di ogni singola lettera: l\'anteprima si aggiorna subito.',`<div class='grid'><div><label class='lbl' for='bgc'>Colore dello sfondo</label><input type='color' id='bgc' value='${m.bgc||au.bg}' style='width:100%;height:40px'></div>${symCtl}${nn?'':`<div><label class='lbl' for='lall'>Stesso colore a tutte le lettere</label><input type='color' id='lall' value='${au.ink}' style='width:100%;height:40px'></div><div><label class='lbl' for='m-dark'>Base dei colori automatici</label><select id='m-dark' data-m='dark'>${opt([['false','Fondo chiaro'],['true','Fondo scuro']],String(!!m.dark))}</select></div>`}</div>${nn?'':`<p style='margin:14px 0 6px;font-weight:600;font-size:14px'>Colore di ogni lettera</p><div style='display:flex;gap:10px;flex-wrap:wrap'>${lc}</div>`}<div style='margin-top:12px'><button class='btn sm ghost' data-act='mcolreset'>Azzera i colori personalizzati</button></div>`);
+  const nnBlock=m.kind==='img'?box('Il nome è già nel tuo logo?','Se il logo caricato contiene già il nome, puoi eliminarlo dalla composizione e usare solo il tuo logo. Altrimenti tieni il nome proposto: lo aggiungiamo accanto al logo.',`<div style='display:flex;gap:8px;flex-wrap:wrap'><button class='btn ${nn?'ghost':''}' data-act='noname' data-v='0' aria-pressed='${!nn}'>Tieni il nome proposto</button><button class='btn ${nn?'':'ghost'}' data-act='noname' data-v='1' aria-pressed='${nn}'>Elimina il nome: è già nel logo</button></div>`):'';
+  const undo=(S.mprev||{})[n]?`<button class='btn ghost' data-act='mundo'>Annulla l'ultima modifica</button>`:'';
+  const descBox=box('4. Descrivi le modifiche','Scrivi cosa cambiare nel logo o nella scritta, per esempio «il logo al posto della prima lettera, con il puntino verso l\'alto» oppure «la O in corallo e lo sfondo scuro».',`<label class='lbl' for='mdesc'>Modifiche da fare</label><textarea id='mdesc' placeholder="Es. il logo al posto della prima lettera, con il puntino verso l'alto">${esc(S.mdesc||'')}</textarea><div style='display:flex;gap:8px;flex-wrap:wrap;margin:12px 0'><button class='btn' data-act='mmod' ${S.busy==='mmod'?'disabled':''}>${S.busy==='mmod'?spin+'Applico le modifiche…':'Applica le modifiche'}</button>${undo}</div>${err}`);
+  const vlist=S.varsFor===n?(S.vars||[]):[];
+  const varBox=box('5. Tre varianti','Quando il logo ti convince, guarda tre varianti di colore e carattere. Ne vedi tre alla volta e puoi chiederne altre.',`<div style='display:flex;gap:8px;flex-wrap:wrap'><button class='btn' data-act='vars'>${vlist.length?'Mostra altre 3 varianti':'Mostra 3 varianti'}</button>${undo}</div>${vlist.length?`<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px'>${vlist.map((v,i)=>`<button class='lcard' data-vapply='${i}' aria-label='Applica la variante ${i+1}'>${logoSVG(n,Object.assign({},m,v))}</button>`).join('')}</div><p class='hint' style='margin-top:8px'>Tocca una variante per applicarla al tuo logo.</p>`:''}`);
+  return `<section class="panel">${head}${prev}${nnBlock}${addBox}${colBox}${descBox}${varBox}${navHTML('Vai al prompt')}</section>`}
+function viewPrompt(){
+  S.prompts=S.prompts||buildPrompts();const p=S.prompts[S.ptab];
+  return `<section class="panel"><h2>Il prompt per realizzare tutto</h2><p class="lead">Incorpora le tue risposte, il nome, il dominio e il logo scelti. Incollalo in Claude o in Claude Code.</p>
+  <div class="reco" style="margin:0 0 16px"><b>${S.chosen?esc(S.chosen)+' S.r.l.':'Nome non ancora scelto'}</b><p style="margin:6px 0 10px;font-size:14px">${S.chosen?'Puoi tenerlo oppure far generare a Claude un nuovo nome da tutte le informazioni raccolte, anche fuori dai nomi proposti.':'Puoi generarlo adesso da tutte le informazioni raccolte, senza partire dai nomi proposti. Se lo lasci vuoto, il prompt chiederà a Claude di proporlo.'}</p><button class="btn sm" data-act="finalname" ${S.busy==='final'?'disabled':''}>${S.busy==='final'?'<span class="spin"></span> Claude sta scegliendo…':(S.chosen?'Genera un altro nome':'Genera il nome dalle informazioni')}</button>${S.finalAlt.length?`<div class="chips" style="margin-top:12px" role="group" aria-label="Alternative"><span style="font-size:13px;align-self:center">Alternative:</span>${S.finalAlt.map(a=>`<button class="chip" data-usealt="${esc(a)}" aria-pressed="${S.chosen===a}">${esc(a)}</button>`).join('')}</div>`:''}${S.chosen&&S.pickDom?`<p style="margin:10px 0 0;font-size:13px">Dominio libero consigliato: <code>${esc(S.pickDom)}</code></p>`:''}</div>
+  <div class="summary">${curSVG()?`<div class="lg">${curSVG()}</div>`:''}
+   <div><b style="font:700 22px var(--display)">${esc(S.chosen||'Nome da scegliere')} S.r.l.</b><br><span style="font-family:var(--mono);font-size:14px">${esc(S.pickDom||(reco()&&reco().domain)||'dominio da scegliere')}</span></div></div>
+  <div class="tabs" role="tablist">${S.prompts.map((x,i)=>`<button class="btn sm ${i===S.ptab?'':'ghost'}" role="tab" aria-selected="${i===S.ptab}" data-ptab="${i}">${esc(x.t)}</button>`).join('')}</div>
+  <label class="sr" for="pbox">Prompt</label><textarea id="pbox" class="promptbox">${esc(p.x)}</textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="copyp">Copia il prompt</button><button class="btn ghost" data-act="refine" ${S.busy==='refine'?'disabled':''}>${S.busy==='refine'?'<span class="spin"></span> Migliorando…':'Perfeziona con Claude'}</button><button class="btn ghost" data-act="rebuild">Ricostruisci dalle scelte</button></div>
+  ${S.err?`<div class="msg bad" role="alert">${esc(S.err)}</div>`:''}<div id="toast" class="msg ok" role="status" hidden></div>
+  <p class="note">Le parti [DA COMPLETARE] sono dati che ti mancano. Il prompt di costituzione prepara la pratica ma non sostituisce notaio e commercialista. Il prompt «Sito web» è facoltativo: usalo solo se vuoi anche la landing page.</p>${navHTML('Vedi il riepilogo')}</section>`}
+
+const CRIT=[['memorabilita','Memorabilità','Quanto resta in mente dopo averlo sentito una sola volta.'],['pronuncia','Pronuncia','Quanto è facile da leggere, dire e scrivere senza errori, anche al telefono.'],['distintivita','Distintività','Quanto si distingue da concorrenti e nomi generici. Più è alta, più è facile registrarlo come marchio e trovarlo online.'],['credibilita','Credibilità','Quanto suona serio e affidabile per clienti, banche e investitori.'],['internazionale','Respiro internazionale',`Quanto funziona fuori dall'Italia: suono, significato, assenza di equivoci in altre lingue.`],['coerenza',`Coerenza con l'idea`,`Quanto il nome è in linea con l'idea, il settore e i valori indicati, e regge se l'attività cambia.`],['emozione','Carica emotiva',`Quanto evoca un sentimento o un'immagine, oltre a descrivere ciò che fai.`]];
+const clamp=x=>Math.max(0,Math.min(100,Math.round(+x||0)));
+const tot=a=>a&&a.scores?Math.round(CRIT.reduce((s,[k])=>s+clamp(a.scores[k]),0)/CRIT.length):null;
+const strs=x=>Array.isArray(x)?x.filter(y=>typeof y==='string'):[];
+function sampleErr(e){return e&&e.code==='not_granted'?'Serve il permesso di chiedere a Claude. Riprova e consenti.':e&&e.code==='rate_limited'?'Troppe richieste ravvicinate. Attendi qualche secondo.':'Operazione non riuscita'+(e&&e.message?': '+e.message:'.')}
+function webBlock(n){
+  const w=(S.web||{})[n];if(!w)return '';
+  const safe=u=>/^https:\/\//i.test(String(u||''));
+  const items=(w.items||[]).map(it=>`<li><b>${esc(it.name||'')}</b>${it.type?` · ${esc(it.type)}`:''}${it.activity?`: ${esc(it.activity)}`:''}${it.where?` (${esc(it.where)})`:''}${safe(it.url)?` <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">fonte</a>`:''}</li>`).join('');
+  return `<div class="msg ${w.found?'warn':'ok'}" style="margin-top:8px;font-size:14px"><b>Ricerca sul web${w.when?' del '+esc(w.when):''}:</b> ${esc(w.summary||'')}${items?`<ul style="margin:6px 0 0;padding-left:18px">${items}</ul>`:''}<div style="font-size:12px;color:var(--muted);margin-top:6px">Risultati del web riassunti da Claude e non verificati: non sostituiscono Registro Imprese, UIBM ed EUIPO.</div></div>`}
+async function webCheck(only){
+  const names=only?[only]:S.short.slice();
+  if(!names.length)return;
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La ricerca con Claude non è disponibile in questa vista.';return render()}
+  let lim=null;try{lim=sample.limits?await sample.limits():null}catch(e){}
+  if(!lim||!lim.webSearch){S.err='La ricerca sul web non è disponibile in questa vista: usa i link alle ricerche ufficiali.';return render()}
+  S.busy='web';S.err='';S.webn=only||'';render();
+  S.web=S.web||{};const when=new Date().toLocaleDateString('it-IT');
+  for(const n of names){
+    try{
+      const p=`Cerca sul web aziende, società, ditte, startup, marchi o siti già esistenti con il nome "${n}", anche scritto senza accenti, con altre maiuscole o con piccole varianti (per esempio una lettera in più o in meno). Considera soprattutto l'Italia.\n\nRegole: riporta solo ciò che trovi nelle fonti e non inventare. La tipologia (S.r.l., S.p.A., ditta individuale, startup, marchio, sito, altro) indicala solo se risulta dalle fonti, altrimenti scrivi "non indicata". Se non trovi nulla di pertinente, dillo e lascia l'elenco vuoto. Massimo 6 risultati, i più simili al nome. Gli url devono iniziare con https://.\nRispondi solo con JSON: {"found":true,"summary":"due frasi sul risultato","items":[{"name":"","type":"","activity":"","where":"","url":""}]}`;
+      const r=await sample.json(p,{cache:false,modelTier:'complex',webSearch:true});
+      const items=(Array.isArray(r&&r.items)?r.items:[]).slice(0,6).map(it=>({name:String(it&&it.name||''),type:String(it&&it.type||''),activity:String(it&&it.activity||''),where:String(it&&it.where||''),url:String(it&&it.url||'')}));
+      S.web[n]={found:!!(r&&r.found)&&items.length>0,summary:String(r&&r.summary||''),items,when};
+    }catch(e){S.err=sampleErr(e);break}
+  }
+  S.busy='';render();
+}
+function chkBlock(n){const c=(S.chk||{})[n]||{};const q=encodeURIComponent('"'+n+'" S.r.l.');
+return `<div class="chk" style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px"><p><b>Aziende già registrate</b></p><p style="font-size:13px;color:var(--muted)">I registri ufficiali non sono consultabili da questa pagina: aprili qui sotto e annota il risultato. Claude può invece cercare sul web aziende e siti con lo stesso nome.</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.registroimprese.it/">Registro Imprese</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.uibm.gov.it/bancadati/">UIBM marchi</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://euipo.europa.eu/eSearch/">EUIPO</a><a class="btn sm ghost" target="_blank" rel="noopener" href="https://www.google.com/search?q=${q}">Google</a></div><div style="margin-bottom:8px"><button class="btn sm" data-act="web" data-wn="${esc(n)}" ${S.busy==='web'?'disabled':''}>${S.busy==='web'&&(S.webn===n||!S.webn)?'<span class="spin"></span> Cerco sul web…':'Cerca aziende e siti sul web'}</button></div>${webBlock(n)}<label style="font-size:13px">Esito<select data-chk="${esc(n)}" style="width:100%"><option value="" ${!c.status?'selected':''}>Da verificare</option><option value="none" ${c.status==='none'?'selected':''}>Nessuna azienda trovata</option><option value="found" ${c.status==='found'?'selected':''}>Trovata</option></select></label><label style="font-size:13px">Tipologia (es. S.r.l., ditta individuale, marchio)<input data-chkt="${esc(n)}" value="${esc(c.type||'')}" style="width:100%"></label><label style="font-size:13px">Note (nome, settore, sede)<textarea data-chkn="${esc(n)}" style="width:100%">${esc(c.note||'')}</textarea></label></div>`}
+
+async function analyzeRosa(){
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='an';S.err='';render();
+  const list=S.short.map(n=>{const o=S.names.find(x=>x.name===n)||{};return `- ${n}${o.style?' ('+o.style+')':''}${o.why?': '+o.why:''}`}).join('\n');
+  const p=`Sei un esperto di naming e brand strategy. Analizza in modo critico questi nomi per una S.r.l. italiana e simula come il nome risuona sul pubblico.\n\nProfilo:\n${ctx()||'- non compilato'}\n\nNomi:\n${list}\n\nPrima di valutare, per ogni nome ricava da solo il significato possibile: scomponi il nome nelle sue parti (parole unite, sigle, abbreviazioni, parole di altre lingue) e collegale ai dati del profilo (idea, settore, sigle o termini citati, come IA o SaaS). Scrivi il significato nel campo "meaning". Valuta la coerenza con l'idea su questo significato, non solo sulla forma del nome.\n\nRegole: sii onesto e differenzia i punteggi (0-100, usa tutta la scala, penalizza i rischi reali come omonimie probabili, pronuncia ambigua, significati negativi, nomi troppo generici). Non gonfiare. Per ogni nome: 3 vantaggi concreti, 2 svantaggi, una frase sulla risonanza del marchio (cosa evoca, quali associazioni attiva), 3 reazioni simulate brevi di persone diverse (il cliente tipo, un investitore o partner, un passante che lo sente per la prima volta), un verdetto in una riga. È una simulazione, non un dato di mercato.\nRispondi solo con JSON: {"analyses":[{"name":"","meaning":"","pros":["","",""],"cons":["",""],"resonance":"","reactions":[{"who":"","says":""}],"verdict":"","scores":{"memorabilita":0,"pronuncia":0,"distintivita":0,"credibilita":0,"internazionale":0,"coerenza":0,"emozione":0}}]}`;
+  try{
+    const r=await sample.json(p,{cache:false,modelTier:'complex'});
+    let n=0;
+    const used=new Set();for(const a of (r&&r.analyses)||[]){const nm=String(a&&a.name||'');const k=S.short.find(x=>x===nm&&!used.has(x))||S.short.find(x=>slug(x)===slug(nm)&&!used.has(x));if(!k||!a.scores)continue;used.add(k);
+      S.an[k]={meaning:String(a.meaning||''),pros:strs(a.pros),cons:strs(a.cons),resonance:String(a.resonance||''),verdict:String(a.verdict||''),reactions:(Array.isArray(a.reactions)?a.reactions:[]).slice(0,3).map(x=>({who:String(x&&x.who||''),says:String(x&&x.says||'')})),scores:a.scores};n++}
+    if(!n)S.err='Claude non ha restituito analisi utilizzabili. Riprova.';
+  }catch(e){S.err=sampleErr(e)}
+  S.busy='';render();
+}
+async function makeStory(){
+  const n=S.focus&&S.short.includes(S.focus)?S.focus:S.short[0];if(!n)return;
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='story';S.err='';render();
+  const o=S.names.find(x=>x.name===n)||{};
+  const p=`Sei uno storyteller di brand. Scrivi lo storytelling del marchio "${n}" (S.r.l. italiana) in modo credibile.\n\nProfilo:\n${ctx()||'- non compilato'}\nNome: ${n}${o.why?'. Significato: '+o.why:''}${o.slogan?'. Slogan: '+o.slogan:''}\n\nRegole di credibilità: usa solo fatti presenti nel profilo; non inventare date, numeri, premi, clienti, luoghi o citazioni; dove serve un fatto reale che manca scrivi [DA COMPLETARE]; niente superlativi vuoti; collega il significato del nome al percorso del fondatore e al problema che risolve; tono coerente con la percezione voluta; italiano chiaro e frasi concrete.\nRispondi solo con JSON: {"headline":"","origin":"2-3 frasi su da dove nasce il nome e l'idea","mission":"","promise":"","story":"140-180 parole, in prima persona plurale","manifesto":["3-5 righe brevi"],"taglines":["","",""],"to_complete":["fatti reali che il fondatore deve aggiungere per renderla vera"]}`;
+  try{
+    const r=await sample.json(p,{cache:false,modelTier:'complex'});
+    if(!r||typeof r.story!=='string')throw new Error('Risposta senza testo utilizzabile.');
+    S.story[n]={headline:String(r.headline||''),origin:String(r.origin||''),mission:String(r.mission||''),promise:String(r.promise||''),story:r.story,manifesto:strs(r.manifesto),taglines:strs(r.taglines),to_complete:strs(r.to_complete)};
+    S.prompts=null;
+  }catch(e){S.err=sampleErr(e)}
+  S.busy='';render();
+}
+function scoreCell(x){return `<div style="display:flex;gap:8px;align-items:center"><b style="font:500 13px var(--mono);min-width:26px">${x}</b><div class="bar" style="flex:1;min-width:48px"><i style="width:${x}%"></i></div></div>`}
+function storyEditBox(n,spin){const b=S.busy==='sedit',v=(S.sedit||{})[n]||'';
+  return `<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:12px"><p><b>Vuoi modificare il testo?</b></p><p style="font-size:13px;color:var(--muted)">Scrivi cosa cambiare, per esempio "tono più sobrio", "accorcia la storia" o "aggiungi che l'idea nasce dal mio lavoro nel settore". Claude riscrive il testo applicando quella modifica.</p><textarea data-sedit="${esc(n)}" rows="3" style="width:100%" placeholder="Es. rendi la storia più breve e meno formale">${esc(v)}</textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-act="storyedit" ${b?'disabled':''}>${b?spin+'Applico la modifica…':'Applica la modifica'}</button>${(S.storyPrev||{})[n]?'<button class="btn ghost" data-act="storyundo">Annulla l\'ultima modifica</button>':''}</div></div>`}
+async function editStory(){
+  const n=S.focus&&S.short.includes(S.focus)?S.focus:S.short[0];const st=n&&S.story[n];const ask=((S.sedit||{})[n]||'').trim();
+  if(!st)return;
+  if(!ask){S.err='Scrivi prima la modifica da apportare al testo.';return render()}
+  let sample=null;try{sample=await claude.use('sample')}catch(e){}
+  if(!sample){S.err='La generazione con Claude non è disponibile in questa vista.';return render()}
+  S.busy='sedit';S.err='';render();
+  const p=`Sei uno storyteller di brand. Hai già scritto lo storytelling del marchio "${n}" (S.r.l. italiana). Il fondatore chiede una modifica: applicala e restituisci il testo completo aggiornato.\n\nModifica richiesta: ${ask}\n\nTesto attuale (JSON):\n${JSON.stringify(st)}\n\nProfilo (per coerenza):\n${ctx()||'- non compilato'}\n\nRegole: applica la modifica richiesta e cambia il resto solo se serve a mantenerla coerente; non inventare date, numeri, premi, clienti, luoghi o citazioni; un fatto che il fondatore scrive nella modifica puoi usarlo come tale; dove manca un fatto reale scrivi [DA COMPLETARE] e aggiorna "to_complete" togliendo i punti che la modifica ha risolto; italiano chiaro e frasi concrete.\nRispondi solo con JSON con la stessa struttura: {"headline":"","origin":"","mission":"","promise":"","story":"","manifesto":[""],"taglines":["","",""],"to_complete":[""]}`;
+  try{
+    const r=await sample.json(p,{cache:false,modelTier:'complex'});
+    if(!r||typeof r.story!=='string')throw new Error('Risposta senza testo utilizzabile.');
+    S.storyPrev=S.storyPrev||{};S.storyPrev[n]=st;
+    S.story[n]={headline:String(r.headline||''),origin:String(r.origin||''),mission:String(r.mission||''),promise:String(r.promise||''),story:r.story,manifesto:strs(r.manifesto),taglines:strs(r.taglines),to_complete:strs(r.to_complete)};
+    S.sedit[n]='';S.prompts=null;
+  }catch(e){S.err=sampleErr(e)}
+  S.busy='';render();
+}
+function addDomain(){
+  let d=String(S.mdom||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[\/?#].*$/,'');
+  const n=S.mdomn&&S.short.includes(S.mdomn)?S.mdomn:(S.chosen&&S.short.includes(S.chosen)?S.chosen:S.short[0]);
+  if(!n||!/^[a-z0-9][a-z0-9-]{0,62}(\.[a-z0-9-]{2,24}){1,2}$/.test(d)){S.derr='Scrivi un dominio valido, per esempio nome.it o nome.com.';return render()}
+  S.derr='';S.xdom=S.xdom||{};
+  if(!candidates(n).includes(d))(S.xdom[n]=S.xdom[n]||[]).push(d);
+  S.mdom='';S.mdomn=n;return checkDomains(n)
+}
+function bandWord(x){return x>=70?'forte':x>=50?'discreto':'debole'}
+function sumData(){const rows=S.short.filter(n=>S.an[n]).map(n=>({n,t:tot(S.an[n]),a:S.an[n]})).sort((x,y)=>y.t-x.t);return {rows,ch:S.chosen||(rows[0]&&rows[0].n)||S.short[0]||''}}
+function summaryText(){const {rows,ch}=sumData();if(!ch)return '';const a=S.an[ch];const dom=S.pickDom||(reco()&&reco().domain)||'';
+  const L=['RIEPILOGO DELLA SCELTA','','Nome scelto: '+ch+' S.r.l.'];if(dom)L.push('Dominio: '+dom);
+  if(a){L.push('Punteggio medio: '+tot(a)+'/100 ('+bandWord(tot(a))+')');if(a.meaning)L.push('Significato: '+a.meaning);L.push('','Vantaggi:',...a.pros.map(x=>'- '+x),'Limiti:',...a.cons.map(x=>'- '+x),'Risonanza: '+a.resonance,'Verdetto: '+a.verdict,'','Punteggi:',...CRIT.map(([k,l])=>'- '+l+': '+clamp(a.scores[k])))}
+  if(rows.length>1)L.push('','Confronto con la rosa:',...rows.map(r=>'- '+r.n+': '+r.t));
+  {const w=(S.web||{})[ch];if(w)L.push('','Ricerca sul web ('+(w.when||'')+'): '+w.summary,...w.items.map(i=>'- '+[i.name,i.type,i.activity,i.where,i.url].filter(Boolean).join(' · ')))}
+  L.push('','Nota: i punteggi sono una simulazione di Claude. Marchio e denominazione non sono stati verificati nei registri ufficiali.');return L.join('\n')}
+function viewSummary(){
+  const {rows,ch}=sumData();
+  if(!ch)return `<section class="panel"><h2>Riepilogo della scelta</h2><p class="lead">Non c'è ancora un nome da riassumere. Aggiungi almeno un nome alla rosa nel passo Nomi.</p>${navHTML()}</section>`;
+  const a=S.an[ch],o=S.names.find(x=>x.name===ch)||{},t=a?tot(a):null,best=rows[0],st=S.story[ch],c=(S.chk||{})[ch]||{};
+  const dom=S.pickDom||(reco()&&reco().domain)||'';
+  const chkTxt=c.status==='found'?`Hai trovato un'azienda con questo nome${c.type?' ('+esc(c.type)+')':''}${c.note?': '+esc(c.note):''}. Valuta il rischio di confusione prima di procedere.`:c.status==='none'?`Nelle ricerche che hai fatto non risultano aziende con questo nome.${c.note?' '+esc(c.note):''}`:`Non hai ancora annotato l'esito delle ricerche: puoi farlo nella scheda del nome, passo 6.`;
+  const why=!a?'':(best&&best.n===ch)?`${esc(ch)} ha il punteggio medio più alto della rosa (${t}).`:`${esc(ch)} ha punteggio medio ${t}${best?`, mentre il più alto è ${esc(best.n)} con ${best.t}`:''}. Puoi preferirlo per ragioni che il punteggio non misura, come il significato personale o il dominio libero: è una stima simulata, non un verdetto.`;
+  const crit=a?CRIT.map(([k,l,d])=>{const x=clamp(a.scores[k]);return `<tr><th scope="row">${esc(l)}</th><td>${scoreCell(x)}</td><td>${bandWord(x)}</td><td style="font-size:13px;color:var(--muted)">${esc(d)}</td></tr>`}).join(''):'';
+  const cmp=rows.length>1?`<div class="tw"><table class="cmp"><thead><tr><th>Nome</th><th>Media</th><th>Punto più forte</th><th>Punto più debole</th></tr></thead><tbody>${rows.map(r=>{const ks=CRIT.map(([k,l])=>[l,clamp(r.a.scores[k])]).sort((p,q)=>q[1]-p[1]);const lo=ks[ks.length-1];return `<tr><th scope="row">${esc(r.n)}${r.n===ch?' ★':''}</th><td><b>${r.t}</b></td><td>${esc(ks[0][0])} (${ks[0][1]})</td><td>${esc(lo[0])} (${lo[1]})</td></tr>`}).join('')}</tbody></table></div>`:'';
+  const doms=candidates(ch).map(d=>{const x=S.dom[d];const s=!x||x.free===null?'non verificato':x.free?'libero':'occupato';return `<li><code>${esc(d)}</code>: ${s}${d===dom?' (scelto)':''}${esc(priceTxt(x))}</li>`}).join('');
+  return `<section class="panel"><h2>Riepilogo della scelta</h2><p class="lead">Perché questo nome, cosa dicono le analisi e cosa resta da verificare. Tutto deriva dalle risposte e dalle analisi dei passi precedenti.</p>
+  <div class="summary">${curSVG()?`<div class="lg">${curSVG()}</div>`:''}<div><b style="font:700 26px var(--display)">${esc(ch)} S.r.l.</b>${dom?`<br><span style="font-family:var(--mono);font-size:14px">${esc(dom)}</span>`:''}${t!==null?`<br><span style="font-size:14px">Punteggio medio: <b>${t}/100</b> (${bandWord(t)})</span>`:''}</div></div>
+  <h3 style="margin-top:22px">Perché questo nome</h3>
+  ${a?`${a.meaning?`<p><b>Significato:</b> ${esc(a.meaning)}</p>`:''}${o.why?`<p>${esc(o.why)}</p>`:''}<p>${why}</p><p><b>Vantaggi</b></p><ul>${a.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Limiti</b></p><ul>${a.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Risonanza del marchio:</b> ${esc(a.resonance)}</p>${a.reactions.map(r=>`<p style="font-size:14px"><b>${esc(r.who)}:</b> «${esc(r.says)}»</p>`).join('')}<p><i>${esc(a.verdict)}</i></p>${niceNote([...a.cons,a.resonance,a.verdict].join(' '))}`:`<div class="msg warn">Questo nome non è ancora stato analizzato. Vai al passo 6 e premi "Analizza tutta la rosa": il riepilogo si completerà da solo.</div>`}
+  ${a?`<h3 style="margin-top:22px">Come leggere i punteggi</h3><p style="font-size:14px">Ogni criterio va da 0 a 100: sotto 50 è un punto debole, tra 50 e 70 è discreto, sopra 70 è forte. Il punteggio medio è la media dei sette criteri.</p><div class="tw"><table class="cmp"><thead><tr><th>Criterio</th><th>Punteggio</th><th>Giudizio</th><th>Cosa misura</th></tr></thead><tbody>${crit}</tbody></table></div>`:''}
+  ${cmp?`<h3 style="margin-top:22px">Confronto con gli altri nomi della rosa</h3>${cmp}`:''}
+  ${st?`<h3 style="margin-top:22px">Il racconto del nome</h3><p><b>${esc(st.headline||'')}</b></p><p>${esc(st.promise||'')}</p>`:''}
+  <h3 style="margin-top:22px">Domini e verifiche</h3><ul>${doms}</ul><p>${chkTxt}</p>${webBlock(ch)}
+  <div class="msg warn">Da sapere: punteggi e significati sono una simulazione di Claude, non una ricerca di mercato. Marchio e denominazione non sono stati controllati nei registri ufficiali (Registro Imprese, UIBM, EUIPO): fallo prima di registrare la società.</div>
+  <h3 style="margin-top:22px">Concludi e scarica</h3><p style="font-size:14px">Porta via tutto il lavoro: il riepilogo in PDF (con logo, analisi e racconto del nome) e i prompt pronti da incollare in Claude o in Claude Code.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${DL?`<button class="btn" data-act="dlpdf">Scarica il riepilogo in PDF</button><button class="btn" data-act="dlprompt">Scarica i prompt (.txt)</button>`:''}<button class="btn ghost" data-act="copyall">Copia tutti i prompt</button><button class="btn ghost" data-act="copysum">Copia il riepilogo</button></div>${DL?'':`<p style="font-size:13px;color:var(--muted)">Lo scarico dei file non è disponibile in questa vista: usa "Copia" e incolla dove vuoi.</p>`}<div id="toast" class="msg ok" role="status" hidden></div>${navHTML()}</section>`}
+function viewRosa(){
+  if(!S.short.length)return `<section class="panel"><h2>La tua rosa</h2><p class="lead">Aggiungi almeno un nome alla rosa nel passo Nomi.</p>${navHTML()}</section>`;
+  const busyA=S.busy==='an',busyS=S.busy==='story',spin='<span class="spin"></span> ';
+  const done=S.short.filter(n=>S.an[n]);
+  const best=done.length?[...done].sort((a,b)=>tot(S.an[b])-tot(S.an[a]))[0]:null;
+  const focus=S.focus&&S.short.includes(S.focus)?S.focus:S.short[0];
+  const table=done.length?`<div class="tw" style="margin-top:18px"><table class="cmp"><thead><tr><th></th>${done.map(n=>`<th>${esc(n)}${n===best?' ★':''}</th>`).join('')}</tr></thead><tbody>${CRIT.map(([k,l,d])=>`<tr><td title="${esc(d)}">${esc(l)}</td>${done.map(n=>`<td>${scoreCell(clamp(S.an[n].scores[k]))}</td>`).join('')}</tr>`).join('')}<tr><td><b>Punteggio medio</b></td>${done.map(n=>`<td><b style="font:700 22px var(--display)">${tot(S.an[n])}</b></td>`).join('')}</tr></tbody></table></div>${best?`<p class="note">Punteggio medio più alto: <b>${esc(best)}</b>. È una stima simulata da Claude sul tuo profilo, utile per confrontare i nomi tra loro. Non è una ricerca di mercato.</p>`:''}`:'';
+  const cards=S.short.map(n=>{const o=S.names.find(x=>x.name===n)||{},a=S.an[n];
+    return `<article class="ncard${n===focus?' sel':''}"><span class="tag">${esc(o.style||'Nome')}</span><div class="nm">${esc(n)}</div>${o.why?`<p>${esc(o.why)}</p>`:''}${a&&a.meaning?`<p><b>Significato:</b> ${esc(a.meaning)}</p>`:''}${a?`<p><b>Vantaggi</b></p><ul>${a.pros.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Limiti</b></p><ul>${a.cons.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Risonanza:</b> ${esc(a.resonance)}</p>${a.reactions.map(r=>`<p style="font-size:13px"><b>${esc(r.who)}:</b> «${esc(r.says)}»</p>`).join('')}<p><i>${esc(a.verdict)}</i></p>${niceNote([...a.cons,a.resonance,a.verdict].join(' '))}`:'<p style="color:var(--muted)">Non ancora analizzato.</p>'}${chkBlock(n)}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn sm ${n===focus?'':'ghost'}" data-focus="${esc(n)}">${n===focus?'In primo piano':'Primo piano'}</button><button class="btn sm ghost" data-unshort="${esc(n)}">Togli</button></div></article>`}).join('');
+  const st=S.story[focus];
+  const story=`<div class="reco story" style="background:var(--paper);border-color:var(--line);border-width:1px"><h3 style="font-size:22px;margin-bottom:10px">Storytelling di ${esc(focus)}</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn" data-act="story" ${busyS?'disabled':''}>${busyS?spin+'Scrivo…':(st?'Riscrivi lo storytelling':'Crea lo storytelling')}</button><button class="btn ghost" data-choose="${esc(focus)}">${S.chosen===focus?'Nome scelto ✓':'Scegli questo nome'}</button>${st?'<button class="btn ghost" data-act="copystory">Copia il testo</button>':''}</div>${st?`<div class="hd">${esc(st.headline)}</div><p><b>Origine.</b> ${esc(st.origin)}</p><p><b>Missione.</b> ${esc(st.mission)}</p><p><b>Promessa.</b> ${esc(st.promise)}</p><p style="white-space:pre-wrap">${esc(st.story)}</p>${st.manifesto.length?`<p><b>Manifesto</b></p><ul>${st.manifesto.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${st.taglines.length?`<p style="margin-top:10px"><b>Slogan</b>: ${st.taglines.map(esc).join(' · ')}</p>`:''}${st.to_complete.length?`<div class="msg warn"><b>Da completare per renderla vera:</b><ul style="margin:6px 0 0;padding-left:18px">${st.to_complete.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${storyEditBox(focus,spin)}`:'<p style="color:var(--muted);margin:0">Seleziona un nome in primo piano e crea la sua storia di marchio, costruita solo sui fatti che hai inserito.</p>'}</div>`;
+  return `<section class="panel"><h2>La tua rosa</h2><p class="lead">Qui trovi tutti i nomi aggiunti. Claude li analizza, simula la risonanza del marchio e scrive lo storytelling per quello che metti in primo piano.</p>
+  <button class="btn" data-act="analyze" ${busyA?'disabled':''}>${busyA?spin+'Analizzo la rosa…':(done.length?'Rianalizza la rosa':'Analizza tutta la rosa')}</button> <button class="btn ghost" data-act="webAll" ${S.busy==='web'?'disabled':''}>${S.busy==='web'&&!S.webn?`<span class="spin"></span> Cerco sul web…`:'Cerca sul web tutta la rosa'}</button>
+  ${S.err?`<div class="msg bad" role="alert">${esc(S.err)}</div>`:''}<details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Cosa indicano i criteri e i punteggi</summary><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">${CRIT.map(([k,l,d])=>`<li><b>${esc(l)}</b>: ${esc(d)}</li>`).join('')}<li><b>Punteggio</b>: da 0 a 100. Sotto 50 è un punto debole, tra 50 e 70 è discreto, sopra 70 è forte. Il punteggio medio è la media dei sette criteri.</li></ul></details>${table}<div class="names">${cards}</div><div style="margin-top:20px">${story}</div><div id="toast" class="msg ok" role="status" hidden></div>${navHTML('Controlla i domini')}</section>`}
+function save(){const put=c=>localStorage.setItem('nomesrl.v1',JSON.stringify(c));
+  try{const c=JSON.parse(JSON.stringify(S));c.busy='';try{put(c)}catch(e){c.mine={};put(c)}}catch(e){}}
+function resetAll(){try{localStorage.removeItem('nomesrl.v1')}catch(e){}
+  Object.assign(S,{vars:[],varsFor:'',vn:0,web:{},webn:'',mprev:{},chk:{},sedit:{},storyPrev:{},xdom:{},mdom:'',mdomn:'',derr:'',step:0,f:{tlds:['it','com']},names:[],short:[],chosen:null,dom:{},domState:'idle',domErr:'',busy:'',err:'',pickDom:null,prompts:null,ptab:0,manual:'',finalAlt:[],langs:['Latino','Inglese'],an:{},story:{},focus:null,archive:[],mine:{},mdesc:'',merr:'',mnote:''})}
+function render(){save();
+  $('rail').innerHTML=STEPS.map((s,i)=>`<li><button data-go="${i}" ${i===S.step?'aria-current="step"':''} class="${i<S.step?'done':''}"><b>${i+1}</b>${s}</button></li>`).join('');
+  const a=$('app');
+  a.innerHTML=S.step<4?viewForm(S.step):S.step===4?viewNames():S.step===5?viewRosa():S.step===6?viewDomains():S.step===7?viewLogos():S.step===8?viewPrompt():viewSummary();
+}
+function go(i){if(i<0||i>=STEPS.length)return;S.step=i;if(i>=5)archiveUnselected();if(i===8){S.prompts=null;S.archive=[]}render();window.scrollTo({top:0,behavior:'smooth'})}
+let DL=null;
+function initDL(){try{claude.use('downloads').then(d=>{if(d){DL=d;if(S.step===9)render()}}).catch(()=>{})}catch(e){}}
+function toast(msg,ok){const el=$('toast');if(el){el.hidden=false;el.className='msg '+(ok?'ok':'warn');el.textContent=msg}}
+function fslug(){return String(S.chosen||'nome').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'nome'}
+function allPromptsText(){S.prompts=S.prompts||buildPrompts();const bar='='.repeat(60);return 'PROMPT PER '+(S.chosen?S.chosen+' S.r.l.':'LA TUA SOCIETA')+'\nUsali in ordine; il terzo è facoltativo.\n\n'+S.prompts.map(p=>bar+'\n'+p.t.toUpperCase()+'\n'+bar+'\n\n'+p.x).join('\n\n')}
+async function saveFile(name,data,okMsg){
+  if(!DL)return toast('Lo scarico non è disponibile in questa vista: usa Copia.',false);
+  try{await DL.save({filename:name,data});toast(okMsg,true)}catch(e){const c=e&&e.code;toast(c==='declined'?'Scarico annullato.':'Scarico non riuscito'+(c?' ('+c+')':'')+': usa Copia.',false)}
+}
+function loadJsPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('jspdf'));sc.onerror=()=>rej(new Error('jspdf'));document.head.appendChild(sc)})}
+async function logoPNG(){const svg=curSVG();if(!svg)return null;try{const mm=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);if(!mm)return null;const W=+mm[1],H=+mm[2];const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('logo'));i.src='data:image/svg+xml;utf8,'+encodeURIComponent(svg)});const c=document.createElement('canvas');c.width=Math.round(W*3);c.height=Math.round(H*3);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return {d:c.toDataURL('image/png'),w:W,h:H}}catch(e){return null}}
+function pdfSafe(t){return String(t==null?'':t).replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D\u00AB\u00BB]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u2026/g,'...').replace(/[\u2022\u2605]/g,'*').replace(/[^\u0009\u000A\u0020-\u00FF]/g,'')}
+function pdfDoc(){const {rows,ch}=sumData();const a=S.an[ch],st=S.story[ch];const dom=S.pickDom||(reco()&&reco().domain)||'';const D=[];
+  D.push(['h1',ch+' S.r.l.']);if(dom)D.push(['p','Dominio: '+dom]);
+  if(a){D.push(['p','Punteggio medio: '+tot(a)+'/100 ('+bandWord(tot(a))+')']);if(a.meaning)D.push(['p','Significato: '+a.meaning]);
+    D.push(['h2','Vantaggi'],...a.pros.map(x=>['li',x]),['h2','Limiti'],...a.cons.map(x=>['li',x]),['h2','Risonanza del marchio'],['p',a.resonance],['p','Verdetto: '+a.verdict],['h2','Punteggi (0-100)'],...CRIT.map(([k,l])=>['li',l+': '+clamp(a.scores[k])]))}
+  if(rows.length>1)D.push(['h2','Confronto con la rosa'],...rows.map(r=>['li',r.n+': '+r.t+(r.n===ch?' (scelto)':'')]));
+  if(st){D.push(['h2','Il racconto del nome']);if(st.headline)D.push(['p',st.headline]);String(st.story||'').split(/\n+/).filter(Boolean).forEach(x=>D.push(['p',x]));if((st.manifesto||[]).length)D.push(['h2','Manifesto'],...st.manifesto.map(x=>['li',x]));if((st.taglines||[]).length)D.push(['h2','Slogan'],...st.taglines.map(x=>['li',x]))}
+  D.push(['h2','Domini'],...candidates(ch).map(d=>{const x=S.dom[d];return ['li',d+': '+(!x||x.free===null?'non verificato':x.free?'libero':'occupato')+(d===dom?' (scelto)':'')]}));
+  const c=(S.chk||{})[ch]||{};D.push(['h2','Aziende gia registrate'],['p',c.status==='found'?'Trovata un\'azienda con questo nome'+(c.type?' ('+c.type+')':'')+(c.note?': '+c.note:'')+'.':c.status==='none'?'Nelle ricerche fatte non risultano aziende con questo nome.'+(c.note?' '+c.note:''):'Esito delle ricerche non ancora annotato.']);
+  D.push(['small','Nota: punteggi e significati sono una simulazione di Claude, non una ricerca di mercato. Marchio e denominazione non sono stati verificati nei registri ufficiali (Registro Imprese, UIBM, EUIPO): fallo prima di registrare la societa.']);return D}
+async function dlPDF(){
+  const {ch}=sumData();if(!ch)return;toast('Preparo il PDF...',true);
+  try{
+    const lib=await loadJsPDF();const doc=new lib.jsPDF({unit:'mm',format:'a4'});const PW=210,PH=297,M=18,W=PW-2*M;let y=M;
+    const need=h=>{if(y+h>PH-M){doc.addPage();y=M}};
+    const lg=await logoPNG();if(lg){const h=Math.min(30,80*lg.h/lg.w),w=h*lg.w/lg.h;try{doc.addImage(lg.d,'PNG',M,y,w,h);y+=h+6}catch(e){}}
+    for(const [k,t0] of pdfDoc()){const t=pdfSafe(t0);if(!t.trim())continue;
+      const sz=k==='h1'?22:k==='h2'?13:k==='small'?9:11,lh=sz*0.46,bold=k==='h1'||k==='h2';
+      doc.setFont('helvetica',bold?'bold':k==='small'?'italic':'normal');doc.setFontSize(sz);
+      if(k==='h2'){y+=3}
+      const ind=k==='li'?5:0,lines=doc.splitTextToSize(t,W-ind);
+      for(let i=0;i<lines.length;i++){need(lh+1);if(k==='li'&&i===0)doc.text('-',M+1,y+lh*0.8);doc.text(lines[i],M+ind,y+lh*0.8);y+=lh+0.9}
+      y+=k==='h1'?3:k==='h2'?1:1.5}
+    const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Pagina '+i+' di '+n,PW-M,PH-8,{align:'right'})}
+    await saveFile('riepilogo-'+fslug()+'.pdf',doc.output('arraybuffer'),'PDF pronto.');
+  }catch(e){toast('Non sono riuscito a creare il PDF. Usa "Copia il riepilogo".',false)}
+}
+async function copy(text,msg){
+  let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch(e){}
+  if(!ok){const t=$('pbox');if(t){t.focus();t.select();try{ok=document.execCommand('copy')}catch(e){}}}
+  const el=$('toast');if(el){el.hidden=false;el.className='msg '+(ok?'ok':'warn');el.textContent=ok?msg:'Copia non riuscita: seleziona il testo e copialo a mano.'}
+}
+
+/* ---------- eventi ---------- */
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.k)S.f[t.dataset.k]=t.value;if(t.id==='manual')S.manual=t.value;if(t.id==='mdesc')S.mdesc=t.value;if(t.dataset&&(t.dataset.lc!==undefined||t.dataset.mr)||t.id==='bgc'||t.id==='scol'||t.id==='lall'){const m=S.mine[S.chosen];if(m){if(t.dataset.lc!==undefined){m.lcol=Array.isArray(m.lcol)?m.lcol:[];m.lcol[+t.dataset.lc]=t.value}else if(t.dataset.mr){m[t.dataset.mr]=+t.value}else if(t.id==='bgc')m.bgc=t.value;else if(t.id==='scol')m.sc=t.value;else if(t.id==='lall'){const len=dname(S.chosen,m).length;m.lcol=Array.from({length:len},()=>t.value);document.querySelectorAll('[data-lc]').forEach(x=>{x.value=t.value})}refreshPrev();save()}}if(t.id==='thought')S.thought=t.value;if(t.id==='mdom')S.mdom=t.value;if(t.dataset&&t.dataset.sedit){S.sedit=S.sedit||{};S.sedit[t.dataset.sedit]=t.value}if(t.dataset&&(t.dataset.chkt||t.dataset.chkn)){const k=t.dataset.chkt||t.dataset.chkn;S.chk=S.chk||{};S.chk[k]=Object.assign({status:'',type:'',note:''},S.chk[k]);if(t.dataset.chkt)S.chk[k].type=t.value;else S.chk[k].note=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='mdomn')S.mdomn=t.value;if(t.dataset&&t.dataset.chk){S.chk=S.chk||{};S.chk[t.dataset.chk]=Object.assign({status:'',type:'',note:''},S.chk[t.dataset.chk],{status:t.value});save();return render()}if(t.id==='lname'){S.chosen=t.value;render()}
+  if(t.id==='logofile'){loadLogo(t.files&&t.files[0]);return}
+  if(t.dataset&&t.dataset.m){const m=S.mine[S.chosen];if(m){const k=t.dataset.m;m[k]=(k==='dark'||k==='rep')?t.value==='true':(k==='font'||k==='shape'||k==='size'||k==='dx'||k==='dy'||k==='at'||k==='rot')?+t.value:t.value;render()}}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b||b.tagName==='A')return;const d=b.dataset;
+  if(b.id==='reset'){if(!window.__rs){window.__rs=1;b.textContent='Conferma: cancella tutto';return}window.__rs=0;b.textContent='Ricomincia da capo';resetAll();return render()}
+  if(d.vapply!==undefined){const n=S.chosen,m=S.mine[n],v=(S.vars||[])[+d.vapply];if(m&&v){pushPrev(n,m);Object.assign(m,{pal:v.pal.slice(),dark:v.dark,font:v.font,lcol:v.lcol.slice(),bgc:'',sc:''});S.mnote=''}return render()}
+  if(d.rmdom){const [n,dm]=d.rmdom.split('|');S.xdom=S.xdom||{};S.xdom[n]=(S.xdom[n]||[]).filter(x=>x!==dm);delete S.dom[dm];if(S.pickDom===dm)S.pickDom=null;return render()}
+  if(d.go!==undefined)return go(+d.go);
+  if(d.chip){const a=S.f[d.chip]=S.f[d.chip]||[];const i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1);b.setAttribute('aria-pressed',String(i<0));return}
+  if(d.discard!==undefined){const n=S.names[+d.discard];if(n){S.names.splice(+d.discard,1);S.archive.push(n)}return render()}
+  if(d.restore!==undefined){const n=S.archive.splice(+d.restore,1)[0];if(n&&!S.names.some(x=>x.name===n.name))S.names.push(n);return render()}
+  if(d.short!==undefined){const n=S.names[+d.short].name,i=S.short.indexOf(n);if(i>=0)S.short.splice(i,1);else S.short.push(n);return render()}
+  if(d.choose){S.chosen=d.choose;S.pickDom=null;return render()}
+  if(d.pick){const [n,dm]=d.pick.split('|');S.chosen=n;S.pickDom=dm;return render()}
+  if(d.usealt){adopt({name:d.usealt});S.finalAlt=S.finalAlt.filter(x=>x!==S.chosen);return render()}
+  if(d.focus){S.focus=d.focus;return render()}
+  if(d.unshort){S.short=S.short.filter(x=>x!==d.unshort);{const k=S.names.findIndex(x=>x.name===d.unshort);if(k>=0&&S.chosen!==d.unshort)S.archive.push(S.names.splice(k,1)[0])}if(S.focus===d.unshort)S.focus=null;return render()}
+  if(d.lang){S.langs=S.langs||[];const i=S.langs.indexOf(d.lang);i<0?S.langs.push(d.lang):S.langs.splice(i,1);b.setAttribute('aria-pressed',String(i<0));return}
+  if(d.ptab!==undefined){S.ptab=+d.ptab;return render()}
+  switch(d.act){
+    case'gen':return genNames();
+    case'check':return checkDomains();
+    case'addname':{const parts=S.manual.split(/[,\n;]+/).map(x=>cap(x.trim())).filter(x=>slug(x).length>=2);if(!parts.length)return;parts.forEach(n=>{if(!S.names.some(x=>x.name===n))S.names.push({name:n,style:'Tuo',why:'',slogan:'',say:'',risk:'',palette:[],symbol:null});if(!S.short.includes(n))S.short.push(n)});S.manual='';return render()}
+    case'acro':return variants('acro');
+    case'trans':return variants('trans');
+    case'thought':return thoughtVariants();
+    case'dictate':return dictate();
+    case'copysvg':{const s=curSVG();return s&&copy(s,'SVG copiato.')}
+    case'mbuild':{const o=S.names.find(x=>x.name===S.chosen)||{};S.mine[S.chosen]=baseLogo({kind:'gen',shape:Number.isInteger(o.symbol)?((o.symbol%12)+12)%12:0});S.merr='';S.mnote='';return render()}
+    case'web':return webCheck(d.wn);
+    case'webAll':return webCheck();
+    case'mdesc':return mdescLogo();
+    case'mmod':return modifyLogo();
+    case'mundo':{const n=S.chosen,m=S.mine[n],pv=(S.mprev||{})[n];if(m&&pv){Object.keys(m).forEach(k=>{if(k!=='img'&&k!=='kind')delete m[k]});Object.assign(m,pv);delete S.mprev[n]}return render()}
+    case'mdel':delete S.mine[S.chosen];S.vars=[];S.varsFor='';return render();
+    case'noname':{const m=S.mine[S.chosen];if(m)m.noname=d.v==='1';return render()}
+    case'mcolreset':{const m=S.mine[S.chosen];if(m){m.lcol=[];m.bgc='';m.sc=''}return render()}
+    case'vars':{const m=S.mine[S.chosen];if(m){S.vars=makeVariants(S.chosen,m);S.varsFor=S.chosen;S.vn=(S.vn||0)+1}return render()}
+    case'copysum':return copy(summaryText(),'Riepilogo copiato.');
+    case'copyall':return copy(allPromptsText(),'Tutti i prompt copiati.');
+    case'dlpdf':return dlPDF();
+    case'dlprompt':return saveFile('prompt-'+fslug()+'.txt',allPromptsText(),'File dei prompt pronto.');
+    case'copyp':return copy(S.prompts[S.ptab].x,'Prompt copiato.');
+    case'refine':return refine();
+    case'finalname':return genFinalName();
+    case'analyze':return analyzeRosa();
+    case'adddom':return addDomain();
+    case'story':return makeStory();
+    case'storyedit':return editStory();
+    case'storyundo':{const n=S.focus&&S.short.includes(S.focus)?S.focus:S.short[0];const pv=(S.storyPrev||{})[n];if(pv){S.story[n]=pv;delete S.storyPrev[n];S.prompts=null}return render()}
+    case'copystory':{const st=S.story[S.focus&&S.short.includes(S.focus)?S.focus:S.short[0]];return st&&copy([st.headline,'',st.origin,st.mission,st.promise,'',st.story,'',...st.manifesto,'',st.taglines.join(' | ')].join('\n'),'Storytelling copiato.')}
+    case'rebuild':S.prompts=buildPrompts();return render();
+  }
+});
+
+/* ---------- avvio ---------- */
+function start(d){
+  if(!(d&&typeof d==='object'&&d.f)){try{const j=JSON.parse(localStorage.getItem('nomesrl.v1')||'null');if(j&&j.f)d=j}catch(e){}}
+  if(d&&typeof d==='object'&&d.f)Object.assign(S,d,{busy:'',domState:S.domState==='busy'?'idle':d.domState||'idle'});
+  render();
+}
+try{window.claude?.hot?.snapshot&&window.claude.hot.snapshot(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
+initDict();initDL();
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
